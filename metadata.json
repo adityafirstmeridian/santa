@@ -1,0 +1,6 @@
+{
+  "name": "Aditya's Secret Santa Dossier",
+  "description": "Aditya's interactive Secret Santa wishlist featuring Secret Hitler game-night artwork and instant Zepto, Amazon, and Flipkart shopping links.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
