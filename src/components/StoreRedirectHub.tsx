@@ -1,17 +1,23 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Check, Copy, Shuffle } from 'lucide-react';
 import { playCardFlip } from '../utils/sound';
-import { STORE_OPTIONS, StoreOption } from '../constants/stores';
+import { RecipientWishlist } from '../data/wishlists';
 
 interface StoreRedirectHubProps {
+  person: RecipientWishlist;
   muted: boolean;
   onStoreVisit?: (storeName: string) => void;
 }
 
-export const StoreRedirectHub: React.FC<StoreRedirectHubProps> = ({ muted, onStoreVisit }) => {
-  const [drawnStoreId, setDrawnStoreId] = useState<StoreOption['id'] | null>(null);
+export const StoreRedirectHub: React.FC<StoreRedirectHubProps> = ({ person, muted, onStoreVisit }) => {
+  const [drawnStoreId, setDrawnStoreId] = useState<string | null>(null);
   const [isDrawing, setIsDrawing] = useState(false);
   const [copiedQuery, setCopiedQuery] = useState(false);
+
+  useEffect(() => {
+    setDrawnStoreId(null);
+    setCopiedQuery(false);
+  }, [person.id]);
 
   const handleDrawPolicyCard = () => {
     if (isDrawing) return;
@@ -19,8 +25,8 @@ export const StoreRedirectHub: React.FC<StoreRedirectHubProps> = ({ muted, onSto
     playCardFlip(muted);
 
     window.setTimeout(() => {
-      const pool: StoreOption['id'][] = ['zepto', 'flipkart', 'firstcry', 'amazon'];
-      const nextPool = pool.filter((id) => id !== drawnStoreId);
+      const pool = person.stores.map((s) => s.id);
+      const nextPool = pool.length > 1 ? pool.filter((id) => id !== drawnStoreId) : pool;
       const picked = nextPool[Math.floor(Math.random() * nextPool.length)];
       setDrawnStoreId(picked);
       setIsDrawing(false);
@@ -30,7 +36,7 @@ export const StoreRedirectHub: React.FC<StoreRedirectHubProps> = ({ muted, onSto
 
   const handleCopySearchTerm = async () => {
     try {
-      await navigator.clipboard.writeText('Secret Hitler board game');
+      await navigator.clipboard.writeText(person.copyTerm);
       setCopiedQuery(true);
       window.setTimeout(() => setCopiedQuery(false), 2000);
     } catch {
@@ -38,7 +44,7 @@ export const StoreRedirectHub: React.FC<StoreRedirectHubProps> = ({ muted, onSto
     }
   };
 
-  const drawnStore = STORE_OPTIONS.find((s) => s.id === drawnStoreId) ?? null;
+  const drawnStore = person.stores.find((s) => s.id === drawnStoreId) ?? null;
 
   return (
     <section id="stores" className="py-10 sm:py-16 border-t border-zinc-900/10 scroll-mt-6">
@@ -47,13 +53,15 @@ export const StoreRedirectHub: React.FC<StoreRedirectHubProps> = ({ muted, onSto
           <div className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-2">
             <span>02. Storefront Redirects</span>
             <span aria-hidden="true">·</span>
-            <span>Direct Product Links</span>
+            <span>For {person.name}</span>
           </div>
           <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-zinc-900 text-balance">
-            Pick a store and redirect straight to the game.
+            Where to buy {person.shortName}&apos;s gift.
           </h2>
           <p className="text-zinc-600 mt-2 text-sm sm:text-base leading-relaxed">
-            Direct product links are loaded for Zepto, Flipkart, and FirstCry, plus Amazon as a backup. Need it tonight? Start with Zepto.
+            {person.id === 'naveen'
+              ? 'Order chakhna, ice, and party snacks in 10 minutes via Zepto or Blinkit, and check local Black Label availability (21+ where applicable) alongside local smoke pickup.'
+              : `Tap any link below to redirect straight to ${person.shortName}'s requested item in a new tab.`}
           </p>
         </div>
 
@@ -73,7 +81,7 @@ export const StoreRedirectHub: React.FC<StoreRedirectHubProps> = ({ muted, onSto
             className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-white text-zinc-800 border border-zinc-900/15 text-sm font-medium hover:bg-zinc-100 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-zinc-900"
           >
             {copiedQuery ? <Check className="w-4 h-4 text-emerald-700" /> : <Copy className="w-4 h-4" />}
-            <span>{copiedQuery ? 'Copied Title' : 'Copy Title'}</span>
+            <span>{copiedQuery ? 'Copied Item' : 'Copy Item Name'}</span>
           </button>
         </div>
       </div>
@@ -104,7 +112,7 @@ export const StoreRedirectHub: React.FC<StoreRedirectHubProps> = ({ muted, onSto
 
       {/* Storefront Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        {STORE_OPTIONS.map((store) => {
+        {person.stores.map((store) => {
           const isDrawn = drawnStoreId === store.id;
           return (
             <div
@@ -120,7 +128,7 @@ export const StoreRedirectHub: React.FC<StoreRedirectHubProps> = ({ muted, onSto
                   <span>{store.speedLabel}</span>
                   {(store.featured || isDrawn) && (
                     <span className="text-[#D92B2B] font-semibold">
-                      {isDrawn ? 'Drawn Pick' : 'Fastest'}
+                      {isDrawn ? 'Drawn Pick' : 'Top Pick'}
                     </span>
                   )}
                 </div>

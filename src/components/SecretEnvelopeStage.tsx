@@ -1,60 +1,27 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Bell, Eye, EyeOff, Maximize2, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
-import { playCardFlip, playSantaHoHoHo, playSleighBells } from '../utils/sound';
-import {
-  AMAZON_SEARCH_URL,
-  FIRSTCRY_PRODUCT_URL,
-  FLIPKART_PRODUCT_URL,
-  ZEPTO_PRODUCT_URL
-} from '../constants/stores';
-
-export interface Hotspot {
-  id: number;
-  xPercent: number;
-  yPercent: number;
-  title: string;
-  detail: string;
-}
-
-const SKETCH_HOTSPOTS: Hotspot[] = [
-  {
-    id: 1,
-    xPercent: 28,
-    yPercent: 32,
-    title: 'Secret Hitler Base Box',
-    detail: 'The iconic red party game box for 4 to 10 players — fast bluffing, hidden roles, and pure table drama.'
-  },
-  {
-    id: 2,
-    xPercent: 48,
-    yPercent: 59,
-    title: 'President & Chancellor Placards',
-    detail: 'Tabletop wooden-style nameplates passed around every round to form a temporary government.'
-  },
-  {
-    id: 3,
-    xPercent: 35,
-    yPercent: 80,
-    title: 'Ja! / Nein & Policy Deck',
-    detail: 'Secret ballot voting cards and kraft role envelopes included inside the standard edition.'
-  }
-];
+import { ArrowUpRight, Bell, Eye, EyeOff, Maximize2, RotateCcw, Square, Volume2, X } from 'lucide-react';
+import { playCardFlip, playSantaHoHoHo } from '../utils/sound';
+import { RecipientWishlist } from '../data/wishlists';
 
 interface SecretEnvelopeStageProps {
+  person: RecipientWishlist;
   isRevealed: boolean;
   onReveal: () => void;
   onReset: () => void;
   muted: boolean;
-  onToggleMute: () => void;
+  isJinglePlaying: boolean;
+  onToggleJingle: () => void;
   onUnmuteAndPlaySanta: () => void;
 }
 
 export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
+  person,
   isRevealed,
   onReveal,
   onReset,
   muted,
-  onToggleMute,
+  isJinglePlaying,
+  onToggleJingle,
   onUnmuteAndPlaySanta
 }) => {
   const [showHotspots, setShowHotspots] = useState(true);
@@ -63,7 +30,12 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
   const [imageFailed, setImageFailed] = useState(false);
   const [bellRinging, setBellRinging] = useState(false);
 
-  const activeHotspot = SKETCH_HOTSPOTS.find((h) => h.id === activeHotspotId) ?? SKETCH_HOTSPOTS[0];
+  useEffect(() => {
+    setActiveHotspotId(person.hotspots[0]?.id ?? 1);
+    setImageFailed(false);
+  }, [person.id, person.hotspots]);
+
+  const activeHotspot = person.hotspots.find((h) => h.id === activeHotspotId) ?? person.hotspots[0];
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -82,7 +54,6 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
   const handleRingSanta = () => {
     onUnmuteAndPlaySanta();
     playSantaHoHoHo(false);
-    window.setTimeout(() => playSleighBells(false), 780);
     setBellRinging(true);
     window.setTimeout(() => setBellRinging(false), 500);
   };
@@ -91,7 +62,7 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
     <section id="reveal" className="relative scroll-mt-6">
       <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 mb-3">
         <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
-          <span>Dossier Item 01</span>
+          <span>Recipient: {person.shortName}</span>
           <span aria-hidden="true">·</span>
           <span>{isRevealed ? 'Unsealed' : 'Sealed for Santa'}</span>
         </div>
@@ -105,17 +76,30 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
             }`}
           >
             <Bell className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
-            <span>Santa Bells</span>
+            <span>Santa Ho-Ho-Ho</span>
           </button>
 
           <button
             type="button"
-            onClick={onToggleMute}
-            aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3 py-1.5 text-xs font-medium text-zinc-700 bg-white border border-zinc-900/12 rounded-lg hover:bg-zinc-100 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
+            onClick={onToggleJingle}
+            aria-label={isJinglePlaying ? 'Stop Jingle Bells sound' : 'Play Jingle Bells sound'}
+            className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 ${
+              isJinglePlaying
+                ? 'bg-zinc-900 text-white hover:bg-zinc-800'
+                : 'bg-white text-zinc-800 border border-zinc-900/15 hover:bg-zinc-100'
+            }`}
           >
-            {muted ? <VolumeX className="w-4 h-4 sm:w-3.5 sm:h-3.5" /> : <Volume2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />}
-            <span>{muted ? 'Sound Off' : 'Sound On'}</span>
+            {isJinglePlaying ? (
+              <>
+                <Square className="w-3.5 h-3.5 fill-current" />
+                <span>Stop Jingle</span>
+              </>
+            ) : (
+              <>
+                <Volume2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+                <span>Play Jingle</span>
+              </>
+            )}
           </button>
 
           {isRevealed && (
@@ -160,7 +144,7 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
                   Secret Role Assignment
                 </p>
                 <p className="font-display text-xl sm:text-3xl font-bold text-zinc-900 mt-1">
-                  For Aditya&apos;s Secret Santa
+                  For {person.name}&apos;s Secret Santa
                 </p>
               </div>
 
@@ -178,19 +162,19 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
                 </span>
               </div>
               <p className="text-base sm:text-lg font-semibold text-zinc-900 max-w-sm">
-                Tap anywhere on this envelope to reveal the exact gift Aditya wants.
+                Tap anywhere on this envelope to reveal {person.shortName}&apos;s wishlist.
               </p>
-              <p className="text-xs sm:text-sm text-zinc-700 mt-1.5">
-                Includes sketch preview and instant Zepto, Flipkart, FirstCry &amp; Amazon links
+              <p className="text-xs sm:text-sm text-zinc-700 mt-1.5 max-w-md">
+                {person.envelopeSubtitle}
               </p>
             </div>
 
             <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-zinc-900/12">
               <span className="font-mono text-xs text-zinc-700">
-                4–10 Players · Party Board Game
+                {person.envelopeBadge}
               </span>
               <span className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-lg bg-zinc-900 text-white text-sm font-semibold group-hover:bg-[#D92B2B] transition-colors whitespace-nowrap shrink-0">
-                <span>Tap to Reveal Image</span>
+                <span>Tap to Reveal Wish</span>
                 <ArrowUpRight className="w-4 h-4" />
               </span>
             </div>
@@ -198,22 +182,52 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
         </button>
       ) : (
         <div className="bg-white border border-zinc-900/12 rounded-2xl p-3.5 sm:p-5 shadow-sm">
-          <div className="relative rounded-xl overflow-hidden bg-[#F2ECE1] border border-zinc-900/10">
+          <div
+            className={`relative rounded-xl overflow-hidden border border-zinc-900/10 flex items-center justify-center min-h-[260px] ${person.imageBackdropClass}`}
+          >
             {!imageFailed ? (
-              <img
-                src="/assets/aistudio/Secret_Hitler_Game_Night_Sketch_1ca5f924.png"
-                alt="Hand-drawn sketch of the Secret Hitler board game box, President and Chancellor placards, Policy, Ja, and Nein cards, and role envelopes on a wooden table"
-                referrerPolicy="no-referrer"
-                onError={() => setImageFailed(true)}
-                className="w-full h-auto aspect-[3/2] object-cover block"
-              />
+              <div className="relative inline-block max-w-full">
+                <img
+                  src={person.imageSrc}
+                  alt={person.imageAlt}
+                  referrerPolicy="no-referrer"
+                  onError={() => setImageFailed(true)}
+                  className="max-h-[460px] w-auto max-w-full h-auto block mx-auto"
+                />
+
+                {/* Interactive Hotspots pinned directly on the rendered image box */}
+                {showHotspots &&
+                  person.hotspots.map((spot) => {
+                    const isSelected = spot.id === activeHotspotId;
+                    return (
+                      <button
+                        key={spot.id}
+                        type="button"
+                        onClick={() => handleHotspotClick(spot.id)}
+                        aria-label={`Inspect ${spot.title}`}
+                        style={{ left: `${spot.xPercent}%`, top: `${spot.yPercent}%` }}
+                        className="absolute -translate-x-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center cursor-pointer focus-visible:outline-none"
+                      >
+                        <span
+                          className={`w-8 h-8 rounded-full font-mono text-xs font-bold flex items-center justify-center transition-transform duration-150 shadow-md ${
+                            isSelected
+                              ? 'bg-[#D92B2B] text-white scale-110 ring-2 ring-white'
+                              : 'bg-zinc-900/90 text-amber-200 hover:scale-110'
+                          }`}
+                        >
+                          {spot.id}
+                        </span>
+                      </button>
+                    );
+                  })}
+              </div>
             ) : (
               <div className="w-full aspect-[3/2] flex flex-col items-center justify-center p-6 sm:p-8 text-center bg-gradient-to-br from-[#F2ECE1] to-[#E8D0A9]">
                 <p className="font-display text-xl sm:text-2xl font-bold text-zinc-900">
-                  Secret Hitler — Board Game Edition
+                  {person.itemTitle}
                 </p>
                 <p className="text-sm text-zinc-700 mt-2 max-w-md">
-                  Includes red collector box, President &amp; Chancellor nameplates, Ja!/Nein ballots, and secret role envelopes.
+                  {person.itemSubtitle}
                 </p>
               </div>
             )}
@@ -227,33 +241,6 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
                 Wish Revealed
               </span>
             </div>
-
-            {/* Interactive Hotspots with 44px touch target hitboxes */}
-            {showHotspots &&
-              !imageFailed &&
-              SKETCH_HOTSPOTS.map((spot) => {
-                const isSelected = spot.id === activeHotspotId;
-                return (
-                  <button
-                    key={spot.id}
-                    type="button"
-                    onClick={() => handleHotspotClick(spot.id)}
-                    aria-label={`Inspect ${spot.title}`}
-                    style={{ left: `${spot.xPercent}%`, top: `${spot.yPercent}%` }}
-                    className="absolute -translate-x-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center cursor-pointer focus-visible:outline-none"
-                  >
-                    <span
-                      className={`w-8 h-8 rounded-full font-mono text-xs font-bold flex items-center justify-center transition-transform duration-150 shadow-md ${
-                        isSelected
-                          ? 'bg-[#D92B2B] text-white scale-110 ring-2 ring-white'
-                          : 'bg-zinc-900/90 text-amber-200 hover:scale-110'
-                      }`}
-                    >
-                      {spot.id}
-                    </span>
-                  </button>
-                );
-              })}
 
             {/* Top-right image controls */}
             <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 flex items-center gap-1.5 sm:gap-2">
@@ -270,7 +257,7 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
                   <button
                     type="button"
                     onClick={() => setLightboxOpen(true)}
-                    aria-label="Open full-size sketch preview"
+                    aria-label="Open full-size wish preview"
                     className="inline-flex items-center justify-center w-9 h-9 sm:w-8 sm:h-8 rounded-md bg-zinc-900/85 text-white hover:bg-zinc-900 transition-colors cursor-pointer backdrop-blur-xs"
                   >
                     <Maximize2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
@@ -282,12 +269,12 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
 
           {/* Active Hotspot Inspector + Direct Store Quick Links */}
           <div className="mt-4 pt-4 border-t border-zinc-900/10 flex flex-col gap-4">
-            {showHotspots && (
+            {showHotspots && activeHotspot && (
               <div className="bg-[#FAF7F2] rounded-xl p-3.5 border border-zinc-900/8">
                 <div className="flex items-center gap-2 text-xs font-mono text-[#D92B2B] font-semibold">
                   <span>Pin 0{activeHotspot.id}</span>
                   <span aria-hidden="true">·</span>
-                  <span>Included in Box</span>
+                  <span>Wishlist Highlight</span>
                 </div>
                 <h3 className="font-display text-base font-bold text-zinc-900 mt-0.5">
                   {activeHotspot.title}
@@ -300,49 +287,31 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
 
             <div className="flex flex-col gap-3">
               <div>
-                <p className="text-xs text-zinc-500">Item Requested by Aditya</p>
+                <p className="text-xs text-zinc-500">Item Requested by {person.name}</p>
                 <p className="font-display text-lg font-bold text-zinc-900">
-                  Secret Hitler Strategy Party Board Game
+                  {person.itemTitle}
                 </p>
               </div>
 
               <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
-                <a
-                  href={ZEPTO_PRODUCT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-lg bg-[#D92B2B] text-white text-sm font-semibold hover:bg-[#B82020] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#D92B2B]"
-                >
-                  <span>Zepto</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-                <a
-                  href={FLIPKART_PRODUCT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg bg-zinc-900 text-white text-sm font-medium hover:bg-zinc-800 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-zinc-900"
-                >
-                  <span>Flipkart</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-                <a
-                  href={FIRSTCRY_PRODUCT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg bg-[#FAF7F2] text-zinc-900 border border-zinc-900/15 text-sm font-medium hover:bg-zinc-200/60 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-zinc-900"
-                >
-                  <span>FirstCry</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-                <a
-                  href={AMAZON_SEARCH_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg bg-[#FAF7F2] text-zinc-900 border border-zinc-900/15 text-sm font-medium hover:bg-zinc-200/60 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-zinc-900"
-                >
-                  <span>Amazon</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                {person.stores.map((store, idx) => (
+                  <a
+                    key={store.id}
+                    href={store.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg text-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
+                      idx === 0
+                        ? 'bg-[#D92B2B] text-white font-semibold hover:bg-[#B82020] focus-visible:ring-[#D92B2B]'
+                        : idx === 1
+                          ? 'bg-zinc-900 text-white font-medium hover:bg-zinc-800 focus-visible:ring-zinc-900'
+                          : 'bg-[#FAF7F2] text-zinc-900 border border-zinc-900/15 font-medium hover:bg-zinc-200/60 focus-visible:ring-zinc-900'
+                    }`}
+                  >
+                    <span>{store.name}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                ))}
               </div>
             </div>
           </div>
@@ -354,7 +323,7 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Full-size Secret Hitler game night sketch"
+          aria-label={`Full-size preview of ${person.name}'s wish`}
           className="fixed inset-0 z-50 bg-zinc-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-8"
           onClick={() => setLightboxOpen(false)}
         >
@@ -364,7 +333,7 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
           >
             <div className="flex items-center justify-between gap-3 pb-3 px-1">
               <p className="font-display text-sm sm:text-lg font-bold text-zinc-900 truncate">
-                Aditya&apos;s Wishlist Sketch — Secret Hitler
+                {person.name}&apos;s Wish — {person.itemTitle}
               </p>
               <button
                 type="button"
@@ -376,10 +345,10 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
               </button>
             </div>
             <img
-              src="/assets/aistudio/Secret_Hitler_Game_Night_Sketch_1ca5f924.png"
-              alt="Full-size hand-drawn sketch of Secret Hitler board game"
+              src={person.imageSrc}
+              alt={person.imageAlt}
               referrerPolicy="no-referrer"
-              className="w-full h-auto max-h-[75vh] object-contain rounded-xl bg-[#F2ECE1]"
+              className={`w-full h-auto max-h-[75vh] object-contain rounded-xl ${person.imageBackdropClass}`}
             />
           </div>
         </div>

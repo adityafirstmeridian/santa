@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { playJaFanfare, playNeinThud } from '../utils/sound';
-import { ZEPTO_PRODUCT_URL } from '../constants/stores';
+import { RecipientWishlist } from '../data/wishlists';
 
 interface JaNeinParliamentProps {
+  person: RecipientWishlist;
   muted: boolean;
   lastVisitedStore: string | null;
 }
@@ -18,11 +19,16 @@ const CONFETTI_PIECES = [
   { left: '88%', color: '#D92B2B', delay: '110ms' }
 ];
 
-export const JaNeinParliament: React.FC<JaNeinParliamentProps> = ({ muted, lastVisitedStore }) => {
+export const JaNeinParliament: React.FC<JaNeinParliamentProps> = ({ person, muted, lastVisitedStore }) => {
   const [vote, setVote] = useState<'ja' | 'nein' | null>(null);
   const [neinShaking, setNeinShaking] = useState(false);
   const [santaAlias, setSantaAlias] = useState('');
   const [copiedNote, setCopiedNote] = useState(false);
+
+  useEffect(() => {
+    setVote(null);
+    setCopiedNote(false);
+  }, [person.id]);
 
   const handleVoteJa = () => {
     setVote('ja');
@@ -37,7 +43,7 @@ export const JaNeinParliament: React.FC<JaNeinParliamentProps> = ({ muted, lastV
   };
 
   const aliasText = santaAlias.trim() || 'Your Secret Santa';
-  const generatedGiftNote = `Hey Aditya! Motion passed with a unanimous JA! Hope you're ready for Secret Hitler game night. — ${aliasText}`;
+  const generatedGiftNote = person.jaNoteTemplate(aliasText);
 
   const handleCopyGiftNote = async () => {
     try {
@@ -57,13 +63,13 @@ export const JaNeinParliament: React.FC<JaNeinParliamentProps> = ({ muted, lastV
           <div className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-2">
             <span>03. Secret Ballot</span>
             <span aria-hidden="true">·</span>
-            <span>Interactive Vote</span>
+            <span>{person.name}</span>
           </div>
           <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-zinc-900 text-balance">
-            Cast your ballot: is Aditya getting this gift?
+            Cast your ballot: is {person.shortName} getting this gift?
           </h2>
           <p className="text-zinc-600 mt-2.5 text-sm sm:text-base leading-relaxed max-w-xl">
-            Just like in the game, every Secret Santa vote starts with a secret ballot card. Tap <strong className="text-zinc-900">ja!</strong> to unlock a ready-to-paste gift note for your delivery box, or test what happens when you bluff <strong className="text-zinc-900">nein</strong>.
+            Tap <strong className="text-zinc-900">ja!</strong> to approve {person.shortName}&apos;s wish and unlock a ready-to-paste gift note, or test what happens when you bluff <strong className="text-zinc-900">nein</strong>.
           </p>
 
           {/* Interactive Ja! / Nein Cards */}
@@ -139,8 +145,8 @@ export const JaNeinParliament: React.FC<JaNeinParliamentProps> = ({ muted, lastV
                 </h3>
                 <p className="text-sm text-zinc-600 mt-2.5 leading-relaxed">
                   {lastVisitedStore
-                    ? `Looks like you already peeked at ${lastVisitedStore}. Lock in your vote and grab a custom gift note for Aditya!`
-                    : 'Your vote stays private in this browser — plus you get a custom Secret Santa gift-box note if you pass the motion.'}
+                    ? `Looks like you already checked ${lastVisitedStore}. Lock in your vote and grab a custom gift note for ${person.shortName}!`
+                    : `Your vote stays private in this browser — plus you get a custom Secret Santa gift-box note for ${person.shortName} if you pass the motion.`}
                 </p>
               </div>
             )}
@@ -151,10 +157,10 @@ export const JaNeinParliament: React.FC<JaNeinParliamentProps> = ({ muted, lastV
                   Veto Detected
                 </p>
                 <h3 className="font-display text-xl sm:text-2xl font-bold text-zinc-900 mt-2">
-                  Nice try, Secret Fascist — Aditya knows you&apos;re bluffing.
+                  Nice try — {person.shortName} knows you&apos;re bluffing.
                 </h3>
                 <p className="text-sm text-zinc-600 mt-2.5 leading-relaxed">
-                  A veto won&apos;t stop game night. Flip that ballot to <strong className="text-zinc-900">ja!</strong> or jump straight to Zepto for 10-minute delivery.
+                  {person.neinMessage}
                 </p>
                 <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap gap-2.5">
                   <button
@@ -165,12 +171,12 @@ export const JaNeinParliament: React.FC<JaNeinParliamentProps> = ({ muted, lastV
                     Switch Vote to Ja!
                   </button>
                   <a
-                    href={ZEPTO_PRODUCT_URL}
+                    href={person.primaryStoreUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-lg bg-zinc-900 text-white text-sm font-medium hover:bg-zinc-800 transition-colors whitespace-nowrap shrink-0"
                   >
-                    <span>Check Zepto Anyway</span>
+                    <span>Check {person.primaryStoreLabel}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
                 </div>
@@ -185,7 +191,7 @@ export const JaNeinParliament: React.FC<JaNeinParliamentProps> = ({ muted, lastV
                   </span>
                 </div>
                 <h3 className="font-display text-xl sm:text-2xl font-bold text-zinc-900 mt-1.5">
-                  You&apos;re officially Aditya&apos;s favorite Secret Santa.
+                  You&apos;re officially {person.shortName}&apos;s favorite Secret Santa.
                 </h3>
 
                 <div className="mt-4">
@@ -221,12 +227,12 @@ export const JaNeinParliament: React.FC<JaNeinParliamentProps> = ({ muted, lastV
                   </button>
 
                   <a
-                    href={ZEPTO_PRODUCT_URL}
+                    href={person.primaryStoreUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-lg bg-[#D92B2B] text-white text-sm font-semibold hover:bg-[#B82020] transition-colors whitespace-nowrap shrink-0"
                   >
-                    <span>Buy on Zepto</span>
+                    <span>Buy on {person.primaryStoreLabel}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
                 </div>

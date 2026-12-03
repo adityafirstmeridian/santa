@@ -1,4 +1,7 @@
 let audioCtx: AudioContext | null = null;
+let loopTimerId: number | null = null;
+let activeOscillators: Set<OscillatorNode> = new Set();
+let isLoopActive = false;
 
 function getAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
@@ -9,14 +12,18 @@ function getAudioContext(): AudioContext | null {
       audioCtx = new AudioContextClass();
     }
   }
-  if (audioCtx && audioCtx.state === 'suspended') {
-    audioCtx.resume().catch(() => {});
-  }
   return audioCtx;
 }
 
+function trackOscillator(osc: OscillatorNode) {
+  activeOscillators.add(osc);
+  osc.onended = () => {
+    activeOscillators.delete(osc);
+  };
+}
+
 /** Synthesizes a shimmering metallic sleigh-bell shake */
-function triggerBellShake(ctx: AudioContext, startTime: number, volume = 0.045) {
+function triggerBellShake(ctx: AudioContext, startTime: number, volume = 0.03) {
   const bellFreqs = [2637, 3136, 3951, 4698];
   bellFreqs.forEach((freq, idx) => {
     const osc = ctx.createOscillator();
@@ -26,37 +33,32 @@ function triggerBellShake(ctx: AudioContext, startTime: number, volume = 0.045) 
 
     gain.gain.setValueAtTime(0.0001, startTime);
     gain.gain.linearRampToValueAtTime(volume / (idx + 1), startTime + 0.01);
-    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.22);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.2);
 
     osc.connect(gain);
     gain.connect(ctx.destination);
+    trackOscillator(osc);
     osc.start(startTime);
-    osc.stop(startTime + 0.24);
+    osc.stop(startTime + 0.22);
   });
 }
 
-/** Plays a festive "Jingle Bells" sleigh-bell chime motif */
-export function playSleighBells(muted: boolean) {
-  if (muted) return;
-  const ctx = getAudioContext();
-  if (!ctx) return;
-
-  // Classic "Jin-gle bells, jin-gle bells" cadence in C major (E5, E5, E5, E5, E5, E5, E5, G5, C5, D5, E5)
+function scheduleJingleBar(ctx: AudioContext) {
   const melody: Array<{ freq: number; offset: number; dur: number }> = [
     { freq: 659.25, offset: 0.0, dur: 0.14 },
-    { freq: 659.25, offset: 0.16, dur: 0.14 },
-    { freq: 659.25, offset: 0.32, dur: 0.28 },
-    { freq: 659.25, offset: 0.64, dur: 0.14 },
-    { freq: 659.25, offset: 0.80, dur: 0.14 },
-    { freq: 659.25, offset: 0.96, dur: 0.28 },
-    { freq: 659.25, offset: 1.28, dur: 0.14 },
-    { freq: 783.99, offset: 1.44, dur: 0.14 },
-    { freq: 523.25, offset: 1.60, dur: 0.18 },
-    { freq: 587.33, offset: 1.80, dur: 0.12 },
-    { freq: 659.25, offset: 1.94, dur: 0.38 }
+    { freq: 659.25, offset: 0.17, dur: 0.14 },
+    { freq: 659.25, offset: 0.34, dur: 0.28 },
+    { freq: 659.25, offset: 0.68, dur: 0.14 },
+    { freq: 659.25, offset: 0.85, dur: 0.14 },
+    { freq: 659.25, offset: 1.02, dur: 0.28 },
+    { freq: 659.25, offset: 1.36, dur: 0.14 },
+    { freq: 783.99, offset: 1.53, dur: 0.14 },
+    { freq: 523.25, offset: 1.70, dur: 0.18 },
+    { freq: 587.33, offset: 1.91, dur: 0.14 },
+    { freq: 659.25, offset: 2.08, dur: 0.42 }
   ];
 
-  const base = ctx.currentTime + 0.02;
+  const base = ctx.currentTime + 0.03;
 
   melody.forEach((note) => {
     const t = base + note.offset;
@@ -65,17 +67,94 @@ export function playSleighBells(muted: boolean) {
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(note.freq, t);
 
-    gain.gain.setValueAtTime(0.06, t);
+    gain.gain.setValueAtTime(0.048, t);
     gain.gain.exponentialRampToValueAtTime(0.001, t + note.dur);
 
     osc.connect(gain);
     gain.connect(ctx.destination);
+    trackOscillator(osc);
     osc.start(t);
     osc.stop(t + note.dur + 0.02);
 
-    // Subtle sleigh bell jingle layered on beats
-    triggerBellShake(ctx, t, 0.035);
+    triggerBellShake(ctx, t, 0.022);
   });
+}
+
+/**
+ * Starts the looping Jingle Bells soundtrack.
+ * Returns true if AudioContext is actively running, or false if browser autoplay requires a tap first.
+ */
+export async function startJingleBellLoop(): Promise<boolean> {
+  const ctx = getAudioContext();
+  if (!ctx) return false;
+
+  if (ctx.state === 'suspended') {
+    try {
+      await ctx.resume();
+    } catch {
+      // Browser blocked unprompted autoplay; caller can retry on first interaction
+    }
+  }
+
+  if (ctx.state !== 'running') {
+    return false;
+  }
+
+  if (isLoopActive) {
+    return true;
+  }
+
+  isLoopActive = true;
+  scheduleJingleBar(ctx);
+
+  loopTimerId = window.setInterval(() => {
+    if (!isLoopActive) return;
+    const currentCtx = getAudioContext();
+    if (currentCtx && currentCtx.state === 'running') {
+      scheduleJingleBar(currentCtx);
+    }
+  }, 3100);
+
+  return true;
+}
+
+/** Immediately stops the Jingle Bells loop and silences all playing Santa sounds */
+export function stopAllSantaAudio() {
+  isLoopActive = false;
+
+  if (loopTimerId !== null) {
+    window.clearInterval(loopTimerId);
+    loopTimerId = null;
+  }
+
+  activeOscillators.forEach((osc) => {
+    try {
+      osc.stop();
+      osc.disconnect();
+    } catch {
+      // Ignore already stopped oscillators
+    }
+  });
+  activeOscillators.clear();
+
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // Ignore speech errors
+    }
+  }
+}
+
+/** Plays a single festive "Jingle Bells" sleigh-bell chime motif */
+export function playSleighBells(muted: boolean) {
+  if (muted) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  if (ctx.state === 'suspended') {
+    ctx.resume().catch(() => {});
+  }
+  scheduleJingleBar(ctx);
 }
 
 /** Plays Santa's cheerful "Ho! Ho! Ho!" with sleigh-bell sparkle */
@@ -84,8 +163,10 @@ export function playSantaHoHoHo(muted: boolean) {
   const ctx = getAudioContext();
 
   if (ctx) {
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
     const base = ctx.currentTime + 0.02;
-    // 3 warm jolly bass-baritone "Ho!" bursts + sleigh-bell shakes
     const bursts = [
       { offset: 0.0, startFreq: 145, endFreq: 118 },
       { offset: 0.26, startFreq: 158, endFreq: 126 },
@@ -107,20 +188,20 @@ export function playSantaHoHoHo(muted: boolean) {
       filter.Q.setValueAtTime(2.5, t);
 
       gain.gain.setValueAtTime(0.001, t);
-      gain.gain.linearRampToValueAtTime(0.085, t + 0.03);
+      gain.gain.linearRampToValueAtTime(0.08, t + 0.03);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.21);
 
       osc.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
+      trackOscillator(osc);
       osc.start(t);
       osc.stop(t + 0.23);
 
-      triggerBellShake(ctx, t, 0.05);
+      triggerBellShake(ctx, t, 0.045);
     });
   }
 
-  // Layer natural jolly spoken "Ho ho ho! Merry Secret Santa!" if SpeechSynthesis is supported
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     try {
       window.speechSynthesis.cancel();
@@ -139,6 +220,9 @@ export function playEnvelopeSnap(muted: boolean) {
   if (muted) return;
   const ctx = getAudioContext();
   if (!ctx) return;
+  if (ctx.state === 'suspended') {
+    ctx.resume().catch(() => {});
+  }
 
   const now = ctx.currentTime;
   const osc = ctx.createOscillator();
@@ -152,16 +236,20 @@ export function playEnvelopeSnap(muted: boolean) {
 
   osc.connect(gain);
   gain.connect(ctx.destination);
+  trackOscillator(osc);
   osc.start(now);
   osc.stop(now + 0.15);
 
-  triggerBellShake(ctx, now + 0.04, 0.05);
+  triggerBellShake(ctx, now + 0.04, 0.04);
 }
 
 export function playCardFlip(muted: boolean) {
   if (muted) return;
   const ctx = getAudioContext();
   if (!ctx) return;
+  if (ctx.state === 'suspended') {
+    ctx.resume().catch(() => {});
+  }
 
   const now = ctx.currentTime;
   const osc = ctx.createOscillator();
@@ -170,29 +258,30 @@ export function playCardFlip(muted: boolean) {
   osc.frequency.setValueAtTime(420, now);
   osc.frequency.exponentialRampToValueAtTime(580, now + 0.08);
 
-  gain.gain.setValueAtTime(0.06, now);
+  gain.gain.setValueAtTime(0.055, now);
   gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
 
   osc.connect(gain);
   gain.connect(ctx.destination);
+  trackOscillator(osc);
   osc.start(now);
   osc.stop(now + 0.11);
 
-  triggerBellShake(ctx, now, 0.025);
+  triggerBellShake(ctx, now, 0.02);
 }
 
 export function playJaFanfare(muted: boolean) {
   if (muted) return;
   playSantaHoHoHo(false);
-  window.setTimeout(() => {
-    playSleighBells(false);
-  }, 850);
 }
 
 export function playNeinThud(muted: boolean) {
   if (muted) return;
   const ctx = getAudioContext();
   if (!ctx) return;
+  if (ctx.state === 'suspended') {
+    ctx.resume().catch(() => {});
+  }
 
   const now = ctx.currentTime;
   const osc = ctx.createOscillator();
@@ -206,6 +295,7 @@ export function playNeinThud(muted: boolean) {
 
   osc.connect(gain);
   gain.connect(ctx.destination);
+  trackOscillator(osc);
   osc.start(now);
   osc.stop(now + 0.22);
 }
