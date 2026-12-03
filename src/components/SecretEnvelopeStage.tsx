@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Bell, Eye, EyeOff, Maximize2, RotateCcw, Square, Volume2, X } from 'lucide-react';
+import { ArrowUpRight, Bell, Eye, EyeOff, HelpCircle, Maximize2, RotateCcw, Shuffle, Square, Volume2, X } from 'lucide-react';
 import { playCardFlip, playSantaHoHoHo } from '../utils/sound';
 import { RecipientWishlist } from '../data/wishlists';
 
@@ -29,13 +29,17 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const [bellRinging, setBellRinging] = useState(false);
+  const [funnyIdeaIdx, setFunnyIdeaIdx] = useState(0);
 
   useEffect(() => {
     setActiveHotspotId(person.hotspots[0]?.id ?? 1);
     setImageFailed(false);
+    setFunnyIdeaIdx(0);
   }, [person.id, person.hotspots]);
 
   const activeHotspot = person.hotspots.find((h) => h.id === activeHotspotId) ?? person.hotspots[0];
+  const funnyIdeas = person.funnyIdeas ?? [];
+  const activeFunnyIdea = funnyIdeas[funnyIdeaIdx % Math.max(funnyIdeas.length, 1)];
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -48,6 +52,12 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
 
   const handleHotspotClick = (id: number) => {
     setActiveHotspotId(id);
+    playCardFlip(muted);
+  };
+
+  const handleNextFunnyIdea = () => {
+    if (funnyIdeas.length === 0) return;
+    setFunnyIdeaIdx((idx) => (idx + 1) % funnyIdeas.length);
     playCardFlip(muted);
   };
 
@@ -64,7 +74,7 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
         <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
           <span>Recipient: {person.shortName}</span>
           <span aria-hidden="true">·</span>
-          <span>{isRevealed ? 'Unsealed' : 'Sealed for Santa'}</span>
+          <span>{isRevealed ? (person.isUndecided ? 'Undecided Mode' : 'Unsealed') : 'Sealed for Santa'}</span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -180,6 +190,108 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
             </div>
           </div>
         </button>
+      ) : person.isUndecided ? (
+        /* Undecided Colleague Mystery Tease Card */
+        <div className="bg-white border border-zinc-900/12 rounded-2xl p-4 sm:p-6 shadow-sm">
+          <div className="relative rounded-xl overflow-hidden bg-gradient-to-br from-[#F6EBDA] via-[#FAF7F2] to-[#E8D0A9] border border-zinc-900/12 p-5 sm:p-7">
+            <div className="flex items-start justify-between gap-4">
+              <div className="animate-stamp inline-block px-2.5 py-1 border-2 border-[#D92B2B] bg-white rounded-sm">
+                <span className="font-mono text-[11px] font-bold tracking-wider text-[#D92B2B] uppercase">
+                  Still Undecided · Zero Hints
+                </span>
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="w-12 h-12 rounded-2xl bg-[#3E1078] text-amber-200 flex items-center justify-center shrink-0 shadow-xs"
+              >
+                <HelpCircle className="w-6 h-6" />
+              </div>
+            </div>
+
+            <div className="mt-5">
+              <p className="font-mono text-xs uppercase tracking-wider text-[#3E1078] font-semibold">
+                Official Wishlist Verdict
+              </p>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 mt-1 text-balance">
+                &ldquo;I haven&apos;t decided anything — give me anything!&rdquo;
+              </h3>
+              <p className="text-sm sm:text-base text-zinc-700 mt-2.5 leading-relaxed">
+                {person.teaseRoast}
+              </p>
+            </div>
+
+            {/* Interactive Funny Gift Idea Roulette */}
+            {activeFunnyIdea && (
+              <div className="mt-6 rounded-2xl bg-white border-2 border-[#D92B2B]/25 p-4 sm:p-5 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-zinc-500">
+                  <span>
+                    Funny Tease Idea 0{(funnyIdeaIdx % funnyIdeas.length) + 1} / 0{funnyIdeas.length}
+                  </span>
+                  <span className="text-[#D92B2B] font-semibold">Recommended Gag Pick</span>
+                </div>
+
+                <h4 className="font-display text-xl font-bold text-zinc-900 mt-1.5">
+                  {activeFunnyIdea.title}
+                </h4>
+                <p className="text-sm text-zinc-600 mt-1.5 leading-relaxed">
+                  {activeFunnyIdea.roast}
+                </p>
+
+                <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={handleNextFunnyIdea}
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-zinc-900 text-white text-sm font-semibold hover:bg-zinc-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <Shuffle className="w-4 h-4" />
+                    <span>Spin Another Funny Idea</span>
+                  </button>
+
+                  <a
+                    href={activeFunnyIdea.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-lg bg-[#D92B2B] text-white text-sm font-semibold hover:bg-[#B82020] transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <span>Buy on {activeFunnyIdea.storeName}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="mt-4 pt-4 border-t border-zinc-900/10 flex flex-col gap-3">
+            <div>
+              <p className="text-xs text-zinc-500">Quick Surprise Links for {person.name}</p>
+              <p className="font-display text-lg font-bold text-zinc-900">
+                Surprise Snacks, Gag Mugs &amp; Emergency Gifts
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+              {person.stores.map((store, idx) => (
+                <a
+                  key={store.id}
+                  href={store.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg text-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
+                    idx === 0
+                      ? 'bg-[#D92B2B] text-white font-semibold hover:bg-[#B82020] focus-visible:ring-[#D92B2B]'
+                      : idx === 1
+                        ? 'bg-zinc-900 text-white font-medium hover:bg-zinc-800 focus-visible:ring-zinc-900'
+                        : 'bg-[#FAF7F2] text-zinc-900 border border-zinc-900/15 font-medium hover:bg-zinc-200/60 focus-visible:ring-zinc-900'
+                  }`}
+                >
+                  <span>{store.name}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
       ) : (
         <div className="bg-white border border-zinc-900/12 rounded-2xl p-3.5 sm:p-5 shadow-sm">
           <div
@@ -319,7 +431,7 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
       )}
 
       {/* Lightbox Modal */}
-      {lightboxOpen && (
+      {lightboxOpen && !person.isUndecided && (
         <div
           role="dialog"
           aria-modal="true"

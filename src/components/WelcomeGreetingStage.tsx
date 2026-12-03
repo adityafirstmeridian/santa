@@ -11,6 +11,8 @@ interface WelcomeGreetingStageProps {
   onFocusDropdown: () => void;
 }
 
+type RosterFilter = 'all' | 'decided' | 'undecided';
+
 export const WelcomeGreetingStage: React.FC<WelcomeGreetingStageProps> = ({
   isJinglePlaying,
   onToggleJingle,
@@ -19,6 +21,17 @@ export const WelcomeGreetingStage: React.FC<WelcomeGreetingStageProps> = ({
   onFocusDropdown
 }) => {
   const [bellRinging, setBellRinging] = useState(false);
+  const [filter, setFilter] = useState<RosterFilter>('all');
+
+  const decidedList = RECIPIENT_WISHLISTS.filter((p) => !p.isUndecided);
+  const undecidedList = RECIPIENT_WISHLISTS.filter((p) => p.isUndecided);
+
+  const visiblePeople =
+    filter === 'decided'
+      ? decidedList
+      : filter === 'undecided'
+        ? undecidedList
+        : RECIPIENT_WISHLISTS;
 
   const handleRingSanta = () => {
     onUnmuteAndPlaySanta();
@@ -73,8 +86,8 @@ export const WelcomeGreetingStage: React.FC<WelcomeGreetingStageProps> = ({
         </div>
       </div>
 
-      <div className="bg-white border-2 border-[#3E1078]/15 rounded-2xl p-5 sm:p-8 shadow-sm">
-        <div className="flex items-start justify-between gap-4 pb-5 border-b border-zinc-900/10">
+      <div className="bg-white border-2 border-[#3E1078]/15 rounded-2xl p-5 sm:p-7 shadow-sm">
+        <div className="flex items-start justify-between gap-4 pb-4 border-b border-zinc-900/10">
           <div>
             <p className="font-mono text-xs uppercase tracking-wider text-[#D92B2B] font-semibold">
               FirstMeridian Holiday Gift Exchange
@@ -83,7 +96,7 @@ export const WelcomeGreetingStage: React.FC<WelcomeGreetingStageProps> = ({
               Who is your Secret Santa match?
             </h2>
             <p className="text-sm sm:text-base text-zinc-600 mt-1.5">
-              Select a colleague from the dropdown or tap their name below to reveal their wishlist and direct buy links.
+              Pick a colleague from the dropdown or roster below to see their wish — or tease them if they haven&apos;t decided yet!
             </p>
           </div>
 
@@ -95,23 +108,55 @@ export const WelcomeGreetingStage: React.FC<WelcomeGreetingStageProps> = ({
           </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {RECIPIENT_WISHLISTS.map((person, index) => (
+        {/* Segmented Filter Tabs */}
+        <div className="mt-4 flex flex-wrap items-center gap-1 p-1 bg-[#FAF7F2] border border-zinc-900/10 rounded-xl w-fit">
+          <button
+            type="button"
+            onClick={() => setFilter('all')}
+            className={`min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              filter === 'all' ? 'bg-white text-zinc-900 shadow-xs' : 'text-zinc-600 hover:text-zinc-900'
+            }`}
+          >
+            All ({RECIPIENT_WISHLISTS.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilter('decided')}
+            className={`min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              filter === 'decided' ? 'bg-white text-zinc-900 shadow-xs' : 'text-zinc-600 hover:text-zinc-900'
+            }`}
+          >
+            Wish Ready ({decidedList.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilter('undecided')}
+            className={`min-h-[38px] px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              filter === 'undecided' ? 'bg-white text-zinc-900 shadow-xs' : 'text-zinc-600 hover:text-zinc-900'
+            }`}
+          >
+            Undecided ({undecidedList.length})
+          </button>
+        </div>
+
+        {/* Scrollable Compact Roster Grid */}
+        <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-[320px] overflow-y-auto pr-1">
+          {visiblePeople.map((person) => (
             <button
               key={person.id}
               type="button"
               onClick={() => onSelectPerson(person.id)}
-              className="group flex items-center justify-between gap-3 min-h-[60px] p-4 rounded-xl bg-[#FAF7F2] border border-zinc-900/12 hover:border-[#3E1078] hover:bg-[#3E1078]/[0.04] active:scale-[0.99] text-left transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3E1078]"
+              className="group flex items-center justify-between gap-2 min-h-[54px] px-3.5 py-2.5 rounded-xl bg-[#FAF7F2] border border-zinc-900/12 hover:border-[#3E1078] hover:bg-[#3E1078]/[0.04] active:scale-[0.98] text-left transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3E1078]"
             >
-              <div>
-                <span className="font-mono text-[11px] text-zinc-500 block">
-                  0{index + 1} · Colleague
-                </span>
-                <span className="font-display text-lg font-bold text-zinc-900 group-hover:text-[#3E1078] transition-colors">
+              <div className="min-w-0">
+                <span className="font-display text-sm sm:text-base font-bold text-zinc-900 group-hover:text-[#3E1078] transition-colors block truncate">
                   {person.name}
                 </span>
+                <span className="font-mono text-[10px] text-zinc-500 block truncate">
+                  {person.isUndecided ? 'Undecided' : 'Wish Ready'}
+                </span>
               </div>
-              <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-[#D92B2B] group-hover:translate-x-0.5 transition-all shrink-0" />
+              <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-[#D92B2B] group-hover:translate-x-0.5 transition-all shrink-0" />
             </button>
           ))}
         </div>

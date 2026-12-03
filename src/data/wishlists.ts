@@ -22,10 +22,20 @@ export interface WishlistSpec {
   value: string;
 }
 
+export interface FunnyGiftIdea {
+  title: string;
+  roast: string;
+  storeName: string;
+  url: string;
+}
+
 export interface RecipientWishlist {
-  id: 'aditya' | 'yashaswini' | 'naveen' | 'kavita';
+  id: string;
   name: string;
   shortName: string;
+  isUndecided?: boolean;
+  teaseRoast?: string;
+  funnyIdeas?: FunnyGiftIdea[];
   wishlistTag: string;
   headline: string;
   briefingNote: string;
@@ -416,5 +426,214 @@ export const RECIPIENT_WISHLISTS: RecipientWishlist[] = [
       `Hey Kavita! Secret Santa got you an aesthetic sipper to keep every iced coffee and workday extra fresh. — ${alias}`,
     neinMessage:
       "Don't leave Kavita dehydrated — flip your vote to ja! or check Zepto and Amazon for pastel sippers."
-  }
+  },
+  ...[
+    {
+      id: 'anoushka',
+      name: 'Anoushka',
+      roast: 'Opened 42 shopping tabs, saved 0 items, and told Santa "surprise me."'
+    },
+    {
+      id: 'ruth',
+      name: 'Ruth',
+      roast: 'Officially entered wishlist analysis paralysis — Santa now holds full executive control.'
+    },
+    {
+      id: 'balu',
+      name: 'Balu',
+      roast: 'Too chill to fill out a wishlist — "give me anything" is a bold gamble.'
+    },
+    {
+      id: 'nitin',
+      name: 'Nitin',
+      roast: 'Said "anything works" — the single riskiest sentence in Secret Santa history.'
+    },
+    {
+      id: 'srhidhar',
+      name: 'Srhidhar',
+      roast: 'Left the wishlist blank like a mysterious thriller plot twist.'
+    },
+    {
+      id: 'shreyash',
+      name: 'Shreyash',
+      roast: 'Still waiting for a sign from the universe (or a 10-minute Zepto miracle).'
+    },
+    {
+      id: 'karthik',
+      name: 'Karthik',
+      roast: 'Could not pick between coffee, gadgets, or chaos — so Santa picks all the comedy.'
+    },
+    {
+      id: 'archit',
+      name: 'Archit',
+      roast: 'Refused to commit to one wish — now officially at the mercy of Santa’s sense of humor.'
+    },
+    {
+      id: 'shodhan',
+      name: 'Shodhan',
+      roast: 'Ghosted the wishlist deadline faster than a Friday 6 PM calendar invite.'
+    },
+    {
+      id: 'lenun',
+      name: 'Lenun',
+      roast: 'Handed Santa a blank cheque and said "give me anything" — brave move at FirstMeridian!'
+    },
+    {
+      id: 'sangeetha',
+      name: 'Sangeetha',
+      roast: 'Too busy shipping deliverables to pick a gift — Mystery Tease Mode unlocked!'
+    },
+    {
+      id: 'sandeep',
+      name: 'Sandeep',
+      roast: 'Zero hints, maximum suspense — playing Secret Santa on Extreme Difficulty.'
+    },
+    {
+      id: 'mayank',
+      name: 'Mayank',
+      roast: 'Didn’t decide anything yet, which legally entitles Santa to pick a hilarious gag gift.'
+    },
+    {
+      id: 'prasanna',
+      name: 'Prasanna',
+      roast: 'Still scrolling for "something cool" — Santa is stepping in to end the suspense.'
+    },
+    {
+      id: 'jaya',
+      name: 'Jaya',
+      roast: 'Undefeated at keeping everyone guessing — "anything is fine" means funny gifts win.'
+    },
+    {
+      id: 'kishan',
+      name: 'Kishan',
+      roast: 'Wishlist status: 99% buffering, 0% decided — let’s tease him with a surprise.'
+    },
+    {
+      id: 'meghesh',
+      name: 'Meghesh',
+      roast: 'Typed "give me anything" in his head and forgot to hit send — classic move.'
+    },
+    {
+      id: 'neip',
+      name: 'Neip',
+      roast: 'No wishlist submitted — unlocking FirstMeridian’s Emergency Funny Gift Roulette!'
+    }
+  ].map((entry, idx) => {
+    const ideaPool: FunnyGiftIdea[] = [
+      {
+        title: 'Decision Maker Magic 8-Ball',
+        roast: `Since ${entry.name} couldn't pick a single wish, gift them an 8-Ball to make every life decision from now on.`,
+        storeName: 'Amazon India',
+        url: 'https://www.amazon.in/s?k=magic+8+ball+decision+maker+toy'
+      },
+      {
+        title: 'Funny "I Couldn’t Decide" Mug',
+        roast: `A permanent desk trophy celebrating ${entry.name}'s historic indecisiveness at FirstMeridian.`,
+        storeName: 'Flipkart',
+        url: 'https://www.flipkart.com/search?q=funny+sarcastic+office+coffee+mug'
+      },
+      {
+        title: 'Emergency Desk Stress Duck / Squishy',
+        roast: `For staring blankly at shopping apps for three hours and still closing them with zero items in cart.`,
+        storeName: 'Amazon India',
+        url: 'https://www.amazon.in/s?k=funny+desk+stress+ball+rubber+duck'
+      },
+      {
+        title: '10-Min Mystery Snack & Chocolate Stash',
+        roast: `Zero decision-making required: bribe ${entry.name} with crunchy snacks and chocolate before they complain.`,
+        storeName: 'Zepto',
+        url: 'https://www.zepto.com/search?query=chocolate+gift+pack+snacks'
+      },
+      {
+        title: 'Dramatic Ring-For-Help Desk Bell',
+        roast: `So ${entry.name} can loudly ring for backup the next time someone asks "what do you want for Secret Santa?"`,
+        storeName: 'Amazon India',
+        url: 'https://www.amazon.in/s?k=funny+desk+service+call+bell'
+      },
+      {
+        title: 'Quirky Funky Socks Combo',
+        roast: `The universal "you gave me zero hints, so enjoy pizza-patterned socks" Secret Santa classic.`,
+        storeName: 'Flipkart',
+        url: 'https://www.flipkart.com/search?q=quirky+funny+printed+socks+combo'
+      }
+    ];
+
+    // Rotate pool per person so every colleague highlights a fresh lead tease
+    const rotatedIdeas = [
+      ...ideaPool.slice(idx % ideaPool.length),
+      ...ideaPool.slice(0, idx % ideaPool.length)
+    ];
+    const leadIdea = rotatedIdeas[0];
+
+    return {
+      id: entry.id,
+      name: entry.name,
+      shortName: entry.name,
+      isUndecided: true,
+      teaseRoast: entry.roast,
+      funnyIdeas: rotatedIdeas,
+      wishlistTag: 'Status: Has Not Decided Yet',
+      headline: `${entry.name} Has Not Decided Anything — Surprise Time!`,
+      briefingNote: `${entry.name} hasn't decided anything yet and said "give me anything!" That means you get to tease them with a funny surprise gift — spin the funny idea roulette or pick one of the gag gift links below.`,
+      itemTitle: 'Undecided ("Give Me Anything!")',
+      itemSubtitle: `Lead Tease Idea: ${leadIdea.title}`,
+      imageSrc: '',
+      imageAlt: `${entry.name} undecided Secret Santa mystery card`,
+      imageBackdropClass: 'bg-[#F2ECE1]',
+      envelopeSubtitle: `Warning: ${entry.name} gave zero hints — tap to reveal funny tease ideas`,
+      envelopeBadge: 'Undecided · Funny Gag Ideas Ready',
+      hotspots: [],
+      specs: [
+        { label: 'Wishlist Status', value: 'Undecided' },
+        { label: 'Hints Given', value: '0 Hints' },
+        { label: 'Santa Freedom', value: '100% Chaos' },
+        { label: 'Best Strategy', value: 'Tease & Surprise' }
+      ],
+      primaryStoreLabel: 'Zepto',
+      primaryStoreUrl: 'https://www.zepto.com/search?query=chocolate+gift+pack+snacks',
+      copyTerm: `${leadIdea.title} funny gift`,
+      stores: [
+        {
+          id: `${entry.id}-zepto`,
+          name: 'Zepto',
+          speedLabel: '10-Min Mystery Box',
+          description: 'Build an instant 10-minute mystery snack, chocolate, and iced coffee rescue hamper.',
+          ctaLabel: 'Surprise on Zepto',
+          url: 'https://www.zepto.com/search?query=chocolate+gift+pack+snacks',
+          drawReason: `Policy Card Drawn: Zepto! Build a chaotic 10-minute snack box since ${entry.name} gave zero hints.`,
+          featured: true
+        },
+        {
+          id: `${entry.id}-amazon-gag`,
+          name: 'Amazon India',
+          speedLabel: 'Funny Gag Gifts',
+          description: 'Magic 8-Ball, sarcastic desk signs, stress ducks, and quirky office gag gifts.',
+          ctaLabel: 'Browse Gag Gifts',
+          url: 'https://www.amazon.in/s?k=funny+office+gag+gifts+secret+santa',
+          drawReason: `Policy Card Drawn: Amazon Gag Gifts! Pick something hilarious to tease ${entry.name}.`
+        },
+        {
+          id: `${entry.id}-flipkart-mug`,
+          name: 'Flipkart',
+          speedLabel: 'Mugs & Quirky Socks',
+          description: 'Sarcastic coffee mugs, funky printed socks, and budget-friendly mystery gifts.',
+          ctaLabel: 'Open on Flipkart',
+          url: 'https://www.flipkart.com/search?q=funny+sarcastic+office+coffee+mug',
+          drawReason: `Policy Card Drawn: Flipkart! A sarcastic desk mug ${entry.name} will never live down.`
+        },
+        {
+          id: `${entry.id}-blinkit-hamper`,
+          name: 'Blinkit',
+          speedLabel: '10-Min Backup',
+          description: 'Quick emergency chocolates, quirky stationery, or party treats near you.',
+          ctaLabel: 'Open on Blinkit',
+          url: 'https://blinkit.com/s/?q=gift+hamper+chocolate',
+          drawReason: `Policy Card Drawn: Blinkit! Last-minute surprise delivery for an undecided colleague.`
+        }
+      ],
+      jaNoteTemplate: (alias: string) =>
+        `Hey ${entry.name}! Since you couldn't decide what you wanted, Secret Santa took matters into their own hands. Enjoy the surprise! — ${alias}`,
+      neinMessage: `Even ${entry.name} can't say nein when they left the wishlist blank! Switch to ja! or grab a funny gag gift.`
+    } satisfies RecipientWishlist;
+  })
 ];
