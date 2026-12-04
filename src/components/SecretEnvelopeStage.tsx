@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Bell, Eye, EyeOff, HelpCircle, Maximize2, RotateCcw, Shuffle, Square, Volume2, X } from 'lucide-react';
+import { ArrowUpRight, Bell, Eye, EyeOff, HelpCircle, Layers, Maximize2, RotateCcw, Shuffle, Square, Volume2, X } from 'lucide-react';
 import { playCardFlip, playSantaHoHoHo } from '../utils/sound';
 import { RecipientWishlist } from '../data/wishlists';
 
@@ -30,14 +30,28 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
   const [imageFailed, setImageFailed] = useState(false);
   const [bellRinging, setBellRinging] = useState(false);
   const [funnyIdeaIdx, setFunnyIdeaIdx] = useState(0);
+  const [subWishIdx, setSubWishIdx] = useState(0);
 
   useEffect(() => {
-    setActiveHotspotId(person.hotspots[0]?.id ?? 1);
+    setActiveHotspotId(1);
     setImageFailed(false);
     setFunnyIdeaIdx(0);
-  }, [person.id, person.hotspots]);
+    setSubWishIdx(0);
+  }, [person.id]);
 
-  const activeHotspot = person.hotspots.find((h) => h.id === activeHotspotId) ?? person.hotspots[0];
+  const subWishes = person.subWishes ?? [];
+  const hasMultipleWishes = subWishes.length > 1;
+  const currentWish = hasMultipleWishes ? subWishes[subWishIdx % subWishes.length] : null;
+
+  const displayImageSrc = currentWish ? currentWish.imageSrc : person.imageSrc;
+  const displayImageAlt = currentWish ? currentWish.imageAlt : person.imageAlt;
+  const displayTitle = currentWish ? currentWish.title : person.itemTitle;
+  const displaySubtitle = currentWish ? currentWish.subtitle : person.itemSubtitle;
+  const displayHotspots = currentWish ? currentWish.hotspots : person.hotspots;
+  const displayUrl = currentWish ? currentWish.url : person.primaryStoreUrl;
+  const displayStoreName = currentWish ? currentWish.storeName : person.primaryStoreLabel;
+
+  const activeHotspot = displayHotspots.find((h) => h.id === activeHotspotId) ?? displayHotspots[0];
   const funnyIdeas = person.funnyIdeas ?? [];
   const activeFunnyIdea = funnyIdeas[funnyIdeaIdx % Math.max(funnyIdeas.length, 1)];
 
@@ -61,6 +75,13 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
     playCardFlip(muted);
   };
 
+  const handleSwitchSubWish = (idx: number) => {
+    setSubWishIdx(idx);
+    setActiveHotspotId(1);
+    setImageFailed(false);
+    playCardFlip(muted);
+  };
+
   const handleRingSanta = () => {
     onUnmuteAndPlaySanta();
     playSantaHoHoHo(false);
@@ -74,7 +95,15 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
         <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
           <span>Recipient: {person.shortName}</span>
           <span aria-hidden="true">·</span>
-          <span>{isRevealed ? (person.isUndecided ? 'Undecided Mode' : 'Unsealed') : 'Sealed for Santa'}</span>
+          <span>
+            {isRevealed
+              ? person.isUndecided
+                ? 'Undecided Mode'
+                : hasMultipleWishes
+                  ? `Wish Option ${(subWishIdx % subWishes.length) + 1} of ${subWishes.length}`
+                  : 'Unsealed'
+              : 'Sealed for Santa'}
+          </span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -294,22 +323,49 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
         </div>
       ) : (
         <div className="bg-white border border-zinc-900/12 rounded-2xl p-3.5 sm:p-5 shadow-sm">
+          {/* Multi-Wish Switcher Tabs if person has multiple options */}
+          {hasMultipleWishes && (
+            <div className="mb-4 p-1.5 bg-[#FAF7F2] border border-zinc-900/10 rounded-xl flex flex-wrap items-center gap-1.5">
+              <div className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold text-zinc-500">
+                <Layers className="w-3.5 h-3.5 text-[#D92B2B]" />
+                <span>Switch Wish:</span>
+              </div>
+              {subWishes.map((wish, idx) => {
+                const isSelected = (subWishIdx % subWishes.length) === idx;
+                return (
+                  <button
+                    key={wish.id}
+                    type="button"
+                    onClick={() => handleSwitchSubWish(idx)}
+                    className={`min-h-[38px] px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                      isSelected
+                        ? 'bg-[#D92B2B] text-white shadow-xs'
+                        : 'bg-white text-zinc-700 border border-zinc-900/15 hover:bg-zinc-100'
+                    }`}
+                  >
+                    Option {idx + 1}: {wish.title.split(' ')[0]} {wish.title.split(' ')[1] || ''}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           <div
             className={`relative rounded-xl overflow-hidden border border-zinc-900/10 flex items-center justify-center min-h-[260px] ${person.imageBackdropClass}`}
           >
             {!imageFailed ? (
               <div className="relative inline-block max-w-full">
                 <img
-                  src={person.imageSrc}
-                  alt={person.imageAlt}
+                  src={displayImageSrc}
+                  alt={displayImageAlt}
                   referrerPolicy="no-referrer"
                   onError={() => setImageFailed(true)}
-                  className="max-h-[460px] w-auto max-w-full h-auto block mx-auto"
+                  className="max-h-[460px] w-auto max-w-full h-auto block mx-auto object-contain"
                 />
 
                 {/* Interactive Hotspots pinned directly on the rendered image box */}
                 {showHotspots &&
-                  person.hotspots.map((spot) => {
+                  displayHotspots.map((spot) => {
                     const isSelected = spot.id === activeHotspotId;
                     return (
                       <button
@@ -336,10 +392,10 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
             ) : (
               <div className="w-full aspect-[3/2] flex flex-col items-center justify-center p-6 sm:p-8 text-center bg-gradient-to-br from-[#F2ECE1] to-[#E8D0A9]">
                 <p className="font-display text-xl sm:text-2xl font-bold text-zinc-900">
-                  {person.itemTitle}
+                  {displayTitle}
                 </p>
                 <p className="text-sm text-zinc-700 mt-2 max-w-md">
-                  {person.itemSubtitle}
+                  {displaySubtitle}
                 </p>
               </div>
             )}
@@ -350,7 +406,7 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
               className="animate-stamp pointer-events-none absolute top-2.5 left-2.5 sm:top-3 sm:left-3 px-2 sm:px-2.5 py-0.5 sm:py-1 border-2 border-[#D92B2B] bg-[#FAF7F2]/92 rounded-sm"
             >
               <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#D92B2B] uppercase">
-                Wish Revealed
+                {hasMultipleWishes ? `Option ${(subWishIdx % subWishes.length) + 1} Revealed` : 'Wish Revealed'}
               </span>
             </div>
 
@@ -401,24 +457,31 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
               <div>
                 <p className="text-xs text-zinc-500">Item Requested by {person.name}</p>
                 <p className="font-display text-lg font-bold text-zinc-900">
-                  {person.itemTitle}
+                  {displayTitle}
+                </p>
+                <p className="text-xs text-zinc-600 mt-0.5">
+                  {displaySubtitle}
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
-                {person.stores.map((store, idx) => (
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={displayUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-lg bg-[#D92B2B] text-white text-sm font-semibold hover:bg-[#B82020] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#D92B2B]"
+                >
+                  <span>Buy on {displayStoreName}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+
+                {person.stores.map((store) => (
                   <a
                     key={store.id}
                     href={store.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg text-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
-                      idx === 0
-                        ? 'bg-[#D92B2B] text-white font-semibold hover:bg-[#B82020] focus-visible:ring-[#D92B2B]'
-                        : idx === 1
-                          ? 'bg-zinc-900 text-white font-medium hover:bg-zinc-800 focus-visible:ring-zinc-900'
-                          : 'bg-[#FAF7F2] text-zinc-900 border border-zinc-900/15 font-medium hover:bg-zinc-200/60 focus-visible:ring-zinc-900'
-                    }`}
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg bg-[#FAF7F2] text-zinc-900 border border-zinc-900/15 text-sm font-medium hover:bg-zinc-200/60 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-zinc-900"
                   >
                     <span>{store.name}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -445,7 +508,7 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
           >
             <div className="flex items-center justify-between gap-3 pb-3 px-1">
               <p className="font-display text-sm sm:text-lg font-bold text-zinc-900 truncate">
-                {person.name}&apos;s Wish — {person.itemTitle}
+                {person.name}&apos;s Wish — {displayTitle}
               </p>
               <button
                 type="button"
@@ -457,8 +520,8 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
               </button>
             </div>
             <img
-              src={person.imageSrc}
-              alt={person.imageAlt}
+              src={displayImageSrc}
+              alt={displayImageAlt}
               referrerPolicy="no-referrer"
               className={`w-full h-auto max-h-[75vh] object-contain rounded-xl ${person.imageBackdropClass}`}
             />

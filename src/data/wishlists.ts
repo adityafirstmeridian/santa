@@ -29,6 +29,17 @@ export interface FunnyGiftIdea {
   url: string;
 }
 
+export interface SubWish {
+  id: string;
+  title: string;
+  subtitle: string;
+  imageSrc: string;
+  imageAlt: string;
+  hotspots: Hotspot[];
+  url: string;
+  storeName: string;
+}
+
 export interface RecipientWishlist {
   id: string;
   name: string;
@@ -36,6 +47,7 @@ export interface RecipientWishlist {
   isUndecided?: boolean;
   teaseRoast?: string;
   funnyIdeas?: FunnyGiftIdea[];
+  subWishes?: SubWish[];
   wishlistTag: string;
   headline: string;
   briefingNote: string;
@@ -427,6 +439,141 @@ export const RECIPIENT_WISHLISTS: RecipientWishlist[] = [
     neinMessage:
       "Don't leave Kavita dehydrated — flip your vote to ja! or check Zepto and Amazon for pastel sippers."
   },
+  {
+    id: 'prasanna',
+    name: 'Prasanna',
+    shortName: 'Prasanna',
+    wishlistTag: 'Wishlist #05 · Scalp Massager or Retro Phone',
+    headline: 'Your Secret Santa Mission: Scalp Relaxation or Retro Tech.',
+    briefingNote:
+      'Drew Prasanna for Secret Santa? He has two awesome options on his wishlist: the Frizty Head Massager for Scalp or the Moto Razor Retro phone. Click below to switch between his wishes!',
+    itemTitle: 'Frizty Head Massager for Scalp or Moto Razor Retro',
+    itemSubtitle: 'Choose between 96-Node Scalp Massager & Vintage Flip Phone',
+    imageSrc: '/assets/aistudio/image_dbaf32e8.png',
+    imageAlt: 'Frizty Head Massager for Scalp in purple finish with silicon massaging nodes',
+    imageBackdropClass: 'bg-[#F2ECE1]',
+    envelopeSubtitle: 'Includes 2 choice options with interactive preview and direct buy links',
+    envelopeBadge: '2 Wish Options · Switch Below',
+    subWishes: [
+      {
+        id: 'frizty',
+        title: 'Frizty Head Massager for Scalp',
+        subtitle: '96 Silicon Detachable Nodes · Soothing Scalp Therapy',
+        imageSrc: '/assets/aistudio/image_dbaf32e8.png',
+        imageAlt: 'Frizty Head Massager for Scalp in purple finish',
+        hotspots: [
+          {
+            id: 1,
+            xPercent: 50,
+            yPercent: 42,
+            title: 'Frizty Purple Dome Body',
+            detail: 'Ergonomic matte purple finish with silver accent ring and easy control button.'
+          },
+          {
+            id: 2,
+            xPercent: 50,
+            yPercent: 78,
+            title: '96 Silicon Massaging Nodes',
+            detail: 'Soft detachable silicone nodes engineered for deep tension release and scalp relaxation.'
+          }
+        ],
+        url: 'https://www.amazon.in/Frizty-Warranty-Massager-96Silicon-Detachable/dp/B0DCGFBLBN?th=1',
+        storeName: 'Amazon India'
+      },
+      {
+        id: 'moto',
+        title: 'Moto Razor Retro Flip Phone',
+        subtitle: 'Classic Nostalgia Design · Vintage Silver Finish',
+        imageSrc: '/src/assets/images/moto_razor_retro_1796376410231.jpg',
+        imageAlt: 'Moto Razor Retro flip phone in vintage silver finish',
+        hotspots: [
+          {
+            id: 1,
+            xPercent: 68,
+            yPercent: 34,
+            title: 'Main Flip Screen',
+            detail: 'Classic color display for retro mobile lovers and nostalgia seekers.'
+          },
+          {
+            id: 2,
+            xPercent: 32,
+            yPercent: 65,
+            title: 'Slim Clamshell Body',
+            detail: 'Iconic slim metal folding form factor that defined an era of mobile tech.'
+          }
+        ],
+        url: 'https://www.amazon.in/s?k=Moto+Razor+retro+phone',
+        storeName: 'Amazon India'
+      }
+    ],
+    hotspots: [
+      {
+        id: 1,
+        xPercent: 50,
+        yPercent: 42,
+        title: 'Frizty Purple Body',
+        detail: 'Ergonomic matte purple dome housing with silver accent ring and intuitive controls.'
+      },
+      {
+        id: 2,
+        xPercent: 50,
+        yPercent: 78,
+        title: '96 Silicon Massaging Nodes',
+        detail: 'Rotating silicone massage heads designed for deep scalp relaxation and tension relief.'
+      }
+    ],
+    specs: [
+      { label: 'Option 1', value: 'Frizty Head Massager' },
+      { label: 'Option 2', value: 'Moto Razor Retro' },
+      { label: 'Preferred Store', value: 'Amazon India' },
+      { label: 'Fastest Dispatch', value: 'Prime Delivery' }
+    ],
+    primaryStoreLabel: 'Amazon',
+    primaryStoreUrl: 'https://www.amazon.in/Frizty-Warranty-Massager-96Silicon-Detachable/dp/B0DCGFBLBN?th=1',
+    copyTerm: 'Frizty Head Massager For Scalp Moto Razor Retro',
+    stores: [
+      {
+        id: 'prasanna-amazon',
+        name: 'Amazon India',
+        speedLabel: 'Prime 1–2 Days',
+        description: 'Direct Amazon link for the Frizty Head Massager with 96 silicon detachable nodes.',
+        ctaLabel: 'Buy on Amazon',
+        url: 'https://www.amazon.in/Frizty-Warranty-Massager-96Silicon-Detachable/dp/B0DCGFBLBN?th=1',
+        drawReason: 'Policy Card Drawn: Amazon India! Direct product link for Prasanna’s head massager.',
+        featured: true
+      },
+      {
+        id: 'prasanna-zepto',
+        name: 'Zepto',
+        speedLabel: 'Quick Check',
+        description: 'Check instant delivery options for personal care and grooming items.',
+        ctaLabel: 'Search on Zepto',
+        url: 'https://www.zepto.com/search?query=head+massager',
+        drawReason: 'Policy Card Drawn: Zepto! Check local delivery for personal care items.'
+      },
+      {
+        id: 'prasanna-flipkart',
+        name: 'Flipkart',
+        speedLabel: 'Assured Delivery',
+        description: 'Compare Moto Razor Retro and scalp massager pricing on Flipkart.',
+        ctaLabel: 'Search on Flipkart',
+        url: 'https://www.flipkart.com/search?q=Moto+Razor+retro+phone+head+massager',
+        drawReason: 'Policy Card Drawn: Flipkart! Fast metro dispatch.'
+      },
+      {
+        id: 'prasanna-blinkit',
+        name: 'Blinkit',
+        speedLabel: '10-Min Backup',
+        description: 'Emergency personal care and grooming backup.',
+        ctaLabel: 'Open on Blinkit',
+        url: 'https://blinkit.com/s/?q=massager',
+        drawReason: 'Policy Card Drawn: Blinkit! Rapid personal care backup.'
+      }
+    ],
+    jaNoteTemplate: (alias: string) =>
+      `Hey Prasanna! Secret Santa got your back with the Frizty Head Massager / Moto Razor Retro. Enjoy! — ${alias}`,
+    neinMessage: "You wouldn't veto a scalp massager or a retro Moto phone! Switch to ja! or click Amazon."
+  },
   ...[
     {
       id: 'anoushka',
@@ -492,11 +639,6 @@ export const RECIPIENT_WISHLISTS: RecipientWishlist[] = [
       id: 'mayank',
       name: 'Mayank',
       roast: 'Didn’t decide anything yet, which legally entitles Santa to pick a hilarious gag gift.'
-    },
-    {
-      id: 'prasanna',
-      name: 'Prasanna',
-      roast: 'Still scrolling for "something cool" — Santa is stepping in to end the suspense.'
     },
     {
       id: 'jaya',
