@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Bell, Eye, EyeOff, HelpCircle, Layers, Maximize2, RotateCcw, Shuffle, Square, Volume2, X } from 'lucide-react';
+import { ArrowUpRight, Bell, Eye, EyeOff, Gift, HelpCircle, Layers, Lock, Maximize2, RotateCcw, Shuffle, Sparkles, Square, Unlock, Volume2, X } from 'lucide-react';
 import { playCardFlip, playSantaHoHoHo } from '../utils/sound';
 import { RecipientWishlist } from '../data/wishlists';
 
@@ -31,12 +31,14 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
   const [bellRinging, setBellRinging] = useState(false);
   const [funnyIdeaIdx, setFunnyIdeaIdx] = useState(0);
   const [subWishIdx, setSubWishIdx] = useState(0);
+  const [wishUnlocked, setWishUnlocked] = useState(false);
 
   useEffect(() => {
     setActiveHotspotId(1);
     setImageFailed(false);
     setFunnyIdeaIdx(0);
     setSubWishIdx(0);
+    setWishUnlocked(false);
   }, [person.id]);
 
   const subWishes = person.subWishes ?? [];
@@ -87,6 +89,11 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
     playSantaHoHoHo(false);
     setBellRinging(true);
     window.setTimeout(() => setBellRinging(false), 500);
+  };
+
+  const handleUnlockWish = () => {
+    setWishUnlocked(true);
+    playCardFlip(muted);
   };
 
   return (
@@ -144,7 +151,10 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
           {isRevealed && (
             <button
               type="button"
-              onClick={onReset}
+              onClick={() => {
+                onReset();
+                setWishUnlocked(false);
+              }}
               className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3 py-1.5 text-xs font-medium text-zinc-700 bg-white border border-zinc-900/12 rounded-lg hover:bg-zinc-100 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
             >
               <RotateCcw className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
@@ -321,6 +331,36 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
             </div>
           </div>
         </div>
+      ) : !wishUnlocked ? (
+        /* Animated Confidential Curtain / Magic Gift Box Concealment */
+        <div className="bg-white border-2 border-[#3E1078]/20 rounded-2xl p-6 sm:p-10 shadow-md text-center">
+          <div className="max-w-md mx-auto py-6 sm:py-8 flex flex-col items-center">
+            <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-[#3E1078] to-[#004C97] text-amber-200 flex items-center justify-center shadow-lg animate-gift-bounce mb-6">
+              <Gift className="w-10 h-10" />
+            </div>
+
+            <div className="animate-pulse-glow inline-block px-3 py-1 rounded-full bg-[#D92B2B]/10 border border-[#D92B2B]/20 text-[#D92B2B] text-xs font-mono font-bold uppercase tracking-wider mb-2">
+              Confidential Wishlist · Protected by Santa
+            </div>
+
+            <h3 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900">
+              {person.name}&apos;s Wish is Hidden!
+            </h3>
+
+            <p className="text-sm sm:text-base text-zinc-600 mt-2 leading-relaxed">
+              To keep matches secret from prying eyes, click the magical box below to break the seal and view the wishlist.
+            </p>
+
+            <button
+              type="button"
+              onClick={handleUnlockWish}
+              className="mt-7 inline-flex items-center justify-center gap-2.5 min-h-[52px] px-8 py-3.5 rounded-2xl bg-[#D92B2B] hover:bg-[#B82020] active:scale-[0.98] text-white text-base font-bold shadow-lg shadow-[#D92B2B]/25 transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#D92B2B]/30"
+            >
+              <Unlock className="w-5 h-5" />
+              <span>Tap to Open &amp; Reveal Wish</span>
+            </button>
+          </div>
+        </div>
       ) : (
         <div className="bg-white border border-zinc-900/12 rounded-2xl p-3.5 sm:p-5 shadow-sm">
           {/* Multi-Wish Switcher Tabs if person has multiple options */}
@@ -494,7 +534,7 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
       )}
 
       {/* Lightbox Modal */}
-      {lightboxOpen && !person.isUndecided && (
+      {lightboxOpen && !person.isUndecided && wishUnlocked && (
         <div
           role="dialog"
           aria-modal="true"

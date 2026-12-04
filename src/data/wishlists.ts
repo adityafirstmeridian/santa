@@ -574,6 +574,96 @@ export const RECIPIENT_WISHLISTS: RecipientWishlist[] = [
       `Hey Prasanna! Secret Santa got your back with the Frizty Head Massager / Moto Razor Retro. Enjoy! — ${alias}`,
     neinMessage: "You wouldn't veto a scalp massager or a retro Moto phone! Switch to ja! or click Amazon."
   },
+  {
+    id: 'sangeetha',
+    name: 'Sangeetha',
+    shortName: 'Sangeetha',
+    wishlistTag: 'Wishlist #06 · Bath & Body Works Gift Set',
+    headline: 'Your Secret Santa Mission: Japanese Cherry Blossom Fragrance.',
+    briefingNote:
+      'Drew Sangeetha for Secret Santa? She wants the Bath & Body Works Women Set of 3 Body Gift Set (Japanese Cherry Blossom featuring Daily Nourishing Body Lotion, Fine Fragrance Mist, and Body Wash). Check out the Myntra link below!',
+    itemTitle: 'Bath & Body Works Japanese Cherry Blossom Set of 3',
+    itemSubtitle: 'Body Lotion (236ml) · Fine Fragrance Mist (236ml) · Body Wash (295ml)',
+    imageSrc: '/assets/aistudio/image_de1d3f36.png',
+    imageAlt: 'Bath & Body Works Japanese Cherry Blossom set of 3 body gift set',
+    imageBackdropClass: 'bg-[#FAF7F2]',
+    envelopeSubtitle: 'Includes Bath & Body Works set preview and direct Myntra buy link',
+    envelopeBadge: 'BBW Gift Set · Japanese Cherry Blossom',
+    hotspots: [
+      {
+        id: 1,
+        xPercent: 22,
+        yPercent: 55,
+        title: 'Daily Nourishing Body Lotion (236ml)',
+        detail: 'Infused with shea butter and coconut oil for 48 hours of nourishing moisture.'
+      },
+      {
+        id: 2,
+        xPercent: 50,
+        yPercent: 55,
+        title: 'Fine Fragrance Mist (236ml)',
+        detail: 'Lightweight fragrant mist for body and hair with classic cherry blossom notes.'
+      },
+      {
+        id: 3,
+        xPercent: 78,
+        yPercent: 55,
+        title: 'Body Wash (295ml)',
+        detail: 'Cleansing shower gel enriched with pro-vitamin B5 and soothing aloe vera.'
+      }
+    ],
+    specs: [
+      { label: 'Brand', value: 'Bath & Body Works' },
+      { label: 'Fragrance', value: 'Japanese Cherry Blossom' },
+      { label: 'Set Includes', value: 'Lotion, Mist & Wash' },
+      { label: 'Preferred Store', value: 'Myntra' }
+    ],
+    primaryStoreLabel: 'Myntra',
+    primaryStoreUrl: 'https://www.myntra.com/body-mist-and-spray/bath-&-body-works/bath-&-body-works-women-set-of-3-body-gift-set/41950012/buy?utm_source=social_share&utm_medium=social_share_pdp&utm_campaign=PfSGRGv859V8OkVF&shared=true',
+    copyTerm: 'Bath and Body Works Japanese Cherry Blossom set of 3',
+    stores: [
+      {
+        id: 'sangeetha-myntra',
+        name: 'Myntra',
+        speedLabel: 'Direct PDP',
+        description: 'Direct Myntra link for the Bath & Body Works Japanese Cherry Blossom Set of 3.',
+        ctaLabel: 'Buy on Myntra',
+        url: 'https://www.myntra.com/body-mist-and-spray/bath-&-body-works/bath-&-body-works-women-set-of-3-body-gift-set/41950012/buy?utm_source=social_share&utm_medium=social_share_pdp&utm_campaign=PfSGRGv859V8OkVF&shared=true',
+        drawReason: 'Policy Card Drawn: Myntra! Direct product link for Sangeetha’s gift set.',
+        featured: true
+      },
+      {
+        id: 'sangeetha-nykaa',
+        name: 'Nykaa',
+        speedLabel: 'Beauty Store',
+        description: 'Check Nykaa for Bath & Body Works gift sets and festive beauty dispatch.',
+        ctaLabel: 'Search on Nykaa',
+        url: 'https://www.nykaa.com/search/result/?q=Bath+and+Body+Works+Japanese+Cherry+Blossom',
+        drawReason: 'Policy Card Drawn: Nykaa! Great for festive fragrance gift boxes.'
+      },
+      {
+        id: 'sangeetha-amazon',
+        name: 'Amazon India',
+        speedLabel: 'Prime Delivery',
+        description: 'Quick Amazon search for Bath & Body Works Japanese Cherry Blossom sets.',
+        ctaLabel: 'Search on Amazon',
+        url: 'https://www.amazon.in/s?k=Bath+and+Body+Works+Japanese+Cherry+Blossom+set',
+        drawReason: 'Policy Card Drawn: Amazon India! Prime delivery option.'
+      },
+      {
+        id: 'sangeetha-zepto',
+        name: 'Zepto',
+        speedLabel: 'Quick Check',
+        description: 'Check instant local personal care delivery.',
+        ctaLabel: 'Search on Zepto',
+        url: 'https://www.zepto.com/search?query=Bath+and+Body+Works',
+        drawReason: 'Policy Card Drawn: Zepto! Check local beauty stock.'
+      }
+    ],
+    jaNoteTemplate: (alias: string) =>
+      `Hey Sangeetha! Secret Santa got you the Bath & Body Works Japanese Cherry Blossom set. Enjoy the fragrance! — ${alias}`,
+    neinMessage: "You wouldn't veto a Bath & Body Works fragrance gift set! Switch to ja! or click Myntra."
+  },
   ...[
     {
       id: 'anoushka',
@@ -625,11 +715,96 @@ export const RECIPIENT_WISHLISTS: RecipientWishlist[] = [
       name: 'Lenun',
       roast: 'Handed Santa a blank cheque and said "give me anything" — brave move at FirstMeridian!'
     },
-    {
-      id: 'sangeetha',
-      name: 'Sangeetha',
-      roast: 'Too busy shipping deliverables to pick a gift — Mystery Tease Mode unlocked!'
-    },
+  {
+    id: 'sangeetha',
+    name: 'Sangeetha',
+    shortName: 'Sangeetha',
+    wishlistTag: 'Wishlist #05 · Bath & Body Works Gift Set',
+    headline: 'Your Secret Santa Mission: Japanese Cherry Blossom Fragrance.',
+    briefingNote:
+      'Drew Sangeetha for Secret Santa? She wants the Bath & Body Works Women Set of 3 Body Gift Set (Japanese Cherry Blossom featuring Daily Nourishing Body Lotion, Fine Fragrance Mist, and Body Wash). Check out the Myntra link below!',
+    itemTitle: 'Bath & Body Works Japanese Cherry Blossom Set of 3',
+    itemSubtitle: 'Body Lotion (236ml) · Fine Fragrance Mist (236ml) · Body Wash (295ml)',
+    imageSrc: '/assets/aistudio/image_de1d3f36.png',
+    imageAlt: 'Bath & Body Works Japanese Cherry Blossom set of 3 body gift set',
+    imageBackdropClass: 'bg-[#FAF7F2]',
+    envelopeSubtitle: 'Includes Bath & Body Works set preview and direct Myntra buy link',
+    envelopeBadge: 'BBW Gift Set · Japanese Cherry Blossom',
+    hotspots: [
+      {
+        id: 1,
+        xPercent: 22,
+        yPercent: 55,
+        title: 'Daily Nourishing Body Lotion (236ml)',
+        detail: 'Infused with shea butter and coconut oil for 48 hours of nourishing moisture.'
+      },
+      {
+        id: 2,
+        xPercent: 50,
+        yPercent: 55,
+        title: 'Fine Fragrance Mist (236ml)',
+        detail: 'Lightweight fragrant mist for body and hair with classic cherry blossom notes.'
+      },
+      {
+        id: 3,
+        xPercent: 78,
+        yPercent: 55,
+        title: 'Body Wash (295ml)',
+        detail: 'Cleansing shower gel enriched with pro-vitamin B5 and soothing aloe vera.'
+      }
+    ],
+    specs: [
+      { label: 'Brand', value: 'Bath & Body Works' },
+      { label: 'Fragrance', value: 'Japanese Cherry Blossom' },
+      { label: 'Set Includes', value: 'Lotion, Mist & Wash' },
+      { label: 'Preferred Store', value: 'Myntra' }
+    ],
+    primaryStoreLabel: 'Myntra',
+    primaryStoreUrl: 'https://www.myntra.com/body-mist-and-spray/bath-&-body-works/bath-&-body-works-women-set-of-3-body-gift-set/41950012/buy?utm_source=social_share&utm_medium=social_share_pdp&utm_campaign=PfSGRGv859V8OkVF&shared=true',
+    copyTerm: 'Bath and Body Works Japanese Cherry Blossom set of 3',
+    stores: [
+      {
+        id: 'sangeetha-myntra',
+        name: 'Myntra',
+        speedLabel: 'Direct PDP',
+        description: 'Direct Myntra link for the Bath & Body Works Japanese Cherry Blossom Set of 3.',
+        ctaLabel: 'Buy on Myntra',
+        url: 'https://www.myntra.com/body-mist-and-spray/bath-&-body-works/bath-&-body-works-women-set-of-3-body-gift-set/41950012/buy?utm_source=social_share&utm_medium=social_share_pdp&utm_campaign=PfSGRGv859V8OkVF&shared=true',
+        drawReason: 'Policy Card Drawn: Myntra! Direct product link for Sangeetha’s gift set.',
+        featured: true
+      },
+      {
+        id: 'sangeetha-nykaa',
+        name: 'Nykaa',
+        speedLabel: 'Beauty Store',
+        description: 'Check Nykaa for Bath & Body Works gift sets and festive beauty dispatch.',
+        ctaLabel: 'Search on Nykaa',
+        url: 'https://www.nykaa.com/search/result/?q=Bath+and+Body+Works+Japanese+Cherry+Blossom',
+        drawReason: 'Policy Card Drawn: Nykaa! Great for festive fragrance gift boxes.'
+      },
+      {
+        id: 'sangeetha-amazon',
+        name: 'Amazon India',
+        speedLabel: 'Prime Delivery',
+        description: 'Quick Amazon search for Bath & Body Works Japanese Cherry Blossom sets.',
+        ctaLabel: 'Search on Amazon',
+        url: 'https://www.amazon.in/s?k=Bath+and+Body+Works+Japanese+Cherry+Blossom+set',
+        drawReason: 'Policy Card Drawn: Amazon India! Prime delivery option.'
+      },
+      {
+        id: 'sangeetha-zepto',
+        name: 'Zepto',
+        speedLabel: 'Quick Check',
+        description: 'Check instant local personal care delivery.',
+        ctaLabel: 'Search on Zepto',
+        url: 'https://www.zepto.com/search?query=Bath+and+Body+Works',
+        drawReason: 'Policy Card Drawn: Zepto! Check local beauty stock.'
+      }
+    ],
+    jaNoteTemplate: (alias: string) =>
+      `Hey Sangeetha! Secret Santa got you the Bath & Body Works Japanese Cherry Blossom set. Enjoy the fragrance! — ${alias}`,
+    neinMessage: "You wouldn't veto a Bath & Body Works fragrance gift set! Switch to ja! or click Myntra."
+  },
     {
       id: 'sandeep',
       name: 'Sandeep',

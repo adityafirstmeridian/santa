@@ -6,29 +6,6 @@ interface ProductTeamShowcaseProps {
   muted: boolean;
 }
 
-const PRODUCT_PILLARS = [
-  {
-    index: '01',
-    title: 'Zero Gift Guesswork',
-    detail: 'Every colleague’s exact wish, high-res preview, and interactive item pins in one place.'
-  },
-  {
-    index: '02',
-    title: '1-Tap Store Redirects',
-    detail: 'Jump straight to Zepto, Flipkart, FirstCry, Secret Alchemist, or Amazon without hunting.'
-  },
-  {
-    index: '03',
-    title: 'Live Holiday Audio',
-    detail: 'Festive Jingle Bells soundtrack and Santa Ho-Ho-Ho greeting with instant Stop control.'
-  },
-  {
-    index: '04',
-    title: 'Secret Ballot Gift Notes',
-    detail: 'Vote Ja! or Nein and copy a ready-to-paste holiday message for your delivery box.'
-  }
-];
-
 export const ProductTeamShowcase: React.FC<ProductTeamShowcaseProps> = ({ muted }) => {
   const [cheerCount, setCheerCount] = useState(0);
   const [bursting, setBursting] = useState(false);
@@ -50,9 +27,9 @@ export const ProductTeamShowcase: React.FC<ProductTeamShowcaseProps> = ({ muted 
     <section
       id="product-team"
       aria-label="Crafted by FirstMeridian Product Team"
-      className="py-10 sm:py-14 border-t border-zinc-900/10 scroll-mt-6"
+      className="py-8 sm:py-12 border-t border-zinc-900/10 scroll-mt-6"
     >
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2B0C57] via-[#1C2363] to-[#004C97] text-white p-6 sm:p-10 shadow-lg">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2B0C57] via-[#1C2363] to-[#004C97] text-white p-6 sm:p-9 shadow-lg">
         {/* Subtle festive drifting flakes */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden opacity-40">
           <span className="animate-snow absolute top-0 left-[12%] text-amber-200 text-sm" style={{ animationDelay: '0s' }}>✦</span>
@@ -61,7 +38,7 @@ export const ProductTeamShowcase: React.FC<ProductTeamShowcaseProps> = ({ muted 
           <span className="animate-snow absolute top-0 left-[84%] text-white text-sm" style={{ animationDelay: '4.6s' }}>❄</span>
         </div>
 
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8 pb-7 sm:pb-8 border-b border-white/15">
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
             {!logoError ? (
               <div className="bg-white rounded-2xl px-4 py-3 shadow-sm shrink-0 self-start sm:self-auto">
@@ -111,26 +88,6 @@ export const ProductTeamShowcase: React.FC<ProductTeamShowcaseProps> = ({ muted 
                 : 'Tap to drop some holiday cheer for the builders'}
             </p>
           </div>
-        </div>
-
-        {/* 4-Column Product Team Pillars */}
-        <div className="relative z-10 mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {PRODUCT_PILLARS.map((pillar) => (
-            <div
-              key={pillar.index}
-              className="rounded-2xl bg-white/10 border border-white/15 p-4 sm:p-5 backdrop-blur-xs"
-            >
-              <span className="font-mono text-xs font-semibold text-amber-200">
-                {pillar.index}.
-              </span>
-              <h3 className="font-display text-lg font-bold text-white mt-1">
-                {pillar.title}
-              </h3>
-              <p className="text-sm text-indigo-100/85 mt-1.5 leading-relaxed">
-                {pillar.detail}
-              </p>
-            </div>
-          ))}
         </div>
       </div>
     </section>
