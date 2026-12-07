@@ -38,6 +38,7 @@ export interface SubWish {
   hotspots: Hotspot[];
   url: string;
   storeName: string;
+  stores?: StoreOption[];
 }
 
 export interface RecipientWishlist {
@@ -351,18 +352,129 @@ export const RECIPIENT_WISHLISTS: RecipientWishlist[] = [
     id: 'kavita',
     name: 'Kavita',
     shortName: 'Kavita',
-    wishlistTag: 'Wishlist #04 · Aesthetic Sipper',
-    headline: 'Your Secret Santa Mission: Upgrade Her Daily Hydration.',
+    wishlistTag: 'Wishlist #04 · Aesthetic Sipper or Body Massager',
+    headline: 'Your Secret Santa Mission: Insulated Sipper or Cordless Body Massager.',
     briefingNote:
-      'Drew Kavita for Secret Santa? She is looking for an aesthetic insulated sipper tumbler with a handle and reusable straw — matte pastel tones, minimal desk vibes, and easy to carry everywhere.',
-    itemTitle: 'Aesthetic Insulated Sipper Tumbler',
-    itemSubtitle: 'Matte Pastel Finish · Handle & Reusable Straw · Double-Wall Steel',
+      'Drew Kavita for Secret Santa? She has two great options on her wishlist: an aesthetic insulated sipper tumbler or a good quality cordless body massager. Click below to switch between her wishes!',
+    itemTitle: 'Aesthetic Sipper Tumbler or Cordless Body Massager',
+    itemSubtitle: 'Choose between Matte Pastel Tumbler & Professional Massage Gun',
     imageSrc: '/src/assets/images/kavita_aesthetic_sipper_1796290137715.jpg',
-    imageAlt:
-      'Matte pastel sage and cream insulated stainless steel sipper tumbler with handle and matching reusable straw on a warm sunlit tabletop',
+    imageAlt: 'Matte pastel insulated sipper tumbler',
     imageBackdropClass: 'bg-[#EFEAE0]',
-    envelopeSubtitle: 'Includes aesthetic sipper preview and instant Zepto, Amazon, Flipkart & Blinkit links',
-    envelopeBadge: 'Insulated Tumbler · Handle & Straw',
+    envelopeSubtitle: 'Includes 2 choice options with interactive preview and direct buy links',
+    envelopeBadge: '2 Wish Options · Switch Below',
+    subWishes: [
+      {
+        id: 'sipper',
+        title: 'Aesthetic Insulated Sipper Tumbler',
+        subtitle: 'Matte Pastel Finish · Handle & Reusable Straw · Double-Wall Steel',
+        imageSrc: '/src/assets/images/kavita_aesthetic_sipper_1796290137715.jpg',
+        imageAlt: 'Matte pastel insulated stainless steel sipper tumbler with handle and straw',
+        hotspots: [
+          {
+            id: 1,
+            xPercent: 48,
+            yPercent: 21,
+            title: 'Reusable Straw & Lid',
+            detail: 'Spill-resistant press-on lid paired with matching curved reusable straw.'
+          },
+          {
+            id: 2,
+            xPercent: 50,
+            yPercent: 54,
+            title: 'Matte Pastel Insulated Body',
+            detail: 'Double-wall stainless steel body that keeps drinks cold for hours.'
+          }
+        ],
+        url: 'https://www.amazon.in/s?k=aesthetic+insulated+sipper+tumbler+with+straw',
+        storeName: 'Amazon India',
+        stores: [
+          {
+            id: 'sipper-amazon',
+            name: 'Amazon India',
+            speedLabel: 'Prime 1–2 Days',
+            description: 'Direct Amazon search for aesthetic sipper tumbler.',
+            ctaLabel: 'Buy on Amazon',
+            url: 'https://www.amazon.in/s?k=aesthetic+insulated+sipper+tumbler+with+straw',
+            drawReason: 'Policy Card Drawn: Amazon India! Direct search for pastel sipper tumbler.',
+            featured: true
+          },
+          {
+            id: 'sipper-flipkart',
+            name: 'Flipkart',
+            speedLabel: 'Assured Delivery',
+            description: 'Compare pastel sippers on Flipkart.',
+            ctaLabel: 'Search on Flipkart',
+            url: 'https://www.flipkart.com/search?q=aesthetic+sipper+tumbler',
+            drawReason: 'Policy Card Drawn: Flipkart! Fast metro dispatch.'
+          },
+          {
+            id: 'sipper-zepto',
+            name: 'Zepto',
+            speedLabel: '10-Min Express',
+            description: 'Check instant local delivery for sippers.',
+            ctaLabel: 'Search on Zepto',
+            url: 'https://www.zepto.com/search?query=insulated+sipper+tumbler',
+            drawReason: 'Policy Card Drawn: Zepto! Fast delivery option.'
+          }
+        ]
+      },
+      {
+        id: 'massager',
+        title: 'Good Quality Cordless Body Massager',
+        subtitle: 'Professional Percussion Massage Gun · Multiple Heads · USB-C Rechargeable',
+        imageSrc: '/src/assets/images/body_massager_1796633777240.jpg',
+        imageAlt: 'Sleek cordless handheld percussion body massager with multiple massage heads',
+        hotspots: [
+          {
+            id: 1,
+            xPercent: 50,
+            yPercent: 48,
+            title: 'Ergonomic Massager Handle',
+            detail: 'Sleek matte finish with multi-speed LED display and quiet percussion motor.'
+          },
+          {
+            id: 2,
+            xPercent: 72,
+            yPercent: 52,
+            title: 'Interchangeable Massage Heads',
+            detail: 'Includes round, bullet, and flat attachments for deep tissue relief.'
+          }
+        ],
+        url: 'https://www.amazon.in/s?k=cordless+percussion+body+massager+gun',
+        storeName: 'Amazon India',
+        stores: [
+          {
+            id: 'massager-amazon',
+            name: 'Amazon India',
+            speedLabel: 'Prime 1–2 Days',
+            description: 'Direct Amazon search for cordless body massager gun.',
+            ctaLabel: 'Buy on Amazon',
+            url: 'https://www.amazon.in/s?k=cordless+percussion+body+massager+gun',
+            drawReason: 'Policy Card Drawn: Amazon India! Direct search for body massager gun.',
+            featured: true
+          },
+          {
+            id: 'massager-flipkart',
+            name: 'Flipkart',
+            speedLabel: 'Assured Delivery',
+            description: 'Compare massage guns on Flipkart.',
+            ctaLabel: 'Search on Flipkart',
+            url: 'https://www.flipkart.com/search?q=percussion+body+massager+gun',
+            drawReason: 'Policy Card Drawn: Flipkart! Fast metro dispatch.'
+          },
+          {
+            id: 'massager-zepto',
+            name: 'Zepto',
+            speedLabel: 'Quick Check',
+            description: 'Check personal care options.',
+            ctaLabel: 'Search on Zepto',
+            url: 'https://www.zepto.com/search?query=massager',
+            drawReason: 'Policy Card Drawn: Zepto! Check availability.'
+          }
+        ]
+      }
+    ],
     hotspots: [
       {
         id: 1,
@@ -387,57 +499,57 @@ export const RECIPIENT_WISHLISTS: RecipientWishlist[] = [
       }
     ],
     specs: [
-      { label: 'Style Vibe', value: 'Matte Aesthetic' },
-      { label: 'Insulation', value: 'Double-Wall Steel' },
-      { label: 'Includes', value: 'Lid & Straw' },
-      { label: 'Fastest Dispatch', value: '10 Mins (Zepto)' }
+      { label: 'Option 1', value: 'Aesthetic Sipper Tumbler' },
+      { label: 'Option 2', value: 'Cordless Body Massager' },
+      { label: 'Preferred Store', value: 'Amazon India' },
+      { label: 'Fastest Dispatch', value: 'Prime Delivery' }
     ],
-    primaryStoreLabel: 'Zepto',
-    primaryStoreUrl: 'https://www.zepto.com/search?query=aesthetic+insulated+sipper+tumbler+straw',
-    copyTerm: 'aesthetic insulated sipper tumbler with straw and handle',
+    primaryStoreLabel: 'Amazon',
+    primaryStoreUrl: 'https://www.amazon.in/s?k=aesthetic+insulated+sipper+tumbler+with+straw',
+    copyTerm: 'aesthetic insulated sipper tumbler body massager',
     stores: [
       {
-        id: 'zepto-sipper',
-        name: 'Zepto',
-        speedLabel: '10-Min Express',
-        description: 'Instant local delivery for pastel insulated tumblers, sipper bottles, and aesthetic travel mugs.',
-        ctaLabel: 'Open on Zepto',
-        url: 'https://www.zepto.com/search?query=aesthetic+insulated+sipper+tumbler+straw',
-        drawReason: 'Policy Card Drawn: Zepto! Grab a pastel insulated sipper with 10-minute doorstep delivery.',
+        id: 'kavita-amazon',
+        name: 'Amazon India',
+        speedLabel: 'Prime 1–2 Days',
+        description: 'Direct Amazon search and listing for Kavita’s sipper tumbler and cordless body massager.',
+        ctaLabel: 'Buy on Amazon',
+        url: 'https://www.amazon.in/s?k=aesthetic+insulated+sipper+tumbler+with+straw',
+        drawReason: 'Policy Card Drawn: Amazon India! Direct search for Kavita’s wishlist items.',
         featured: true
       },
       {
-        id: 'amazon-sipper',
-        name: 'Amazon India',
-        speedLabel: 'Largest Variety',
-        description: 'Wide range of pastel matte Stanley-style tumblers and aesthetic glass/steel sippers with gift wrap.',
-        ctaLabel: 'Open on Amazon',
-        url: 'https://www.amazon.in/s?k=aesthetic+insulated+sipper+tumbler+with+straw',
-        drawReason: 'Policy Card Drawn: Amazon India! Pick from dozens of pastel sage, blush, and cream sippers.'
+        id: 'kavita-zepto',
+        name: 'Zepto',
+        speedLabel: '10-Min Express',
+        description: 'Instant local delivery for pastel insulated tumblers and personal care items.',
+        ctaLabel: 'Search on Zepto',
+        url: 'https://www.zepto.com/search?query=insulated+sipper+tumbler',
+        drawReason: 'Policy Card Drawn: Zepto! Fast delivery option.'
       },
       {
-        id: 'flipkart-sipper',
+        id: 'kavita-flipkart',
         name: 'Flipkart',
         speedLabel: 'Assured Delivery',
-        description: 'Compare budget-friendly aesthetic sippers with handles and stainless steel straws.',
-        ctaLabel: 'Open on Flipkart',
-        url: 'https://www.flipkart.com/search?q=aesthetic+insulated+sipper+tumbler+with+straw',
-        drawReason: 'Policy Card Drawn: Flipkart! Fast metro dispatch on trendy insulated tumblers.'
+        description: 'Compare sippers and body massagers on Flipkart.',
+        ctaLabel: 'Search on Flipkart',
+        url: 'https://www.flipkart.com/search?q=aesthetic+sipper+tumbler+body+massager',
+        drawReason: 'Policy Card Drawn: Flipkart! Fast metro dispatch.'
       },
       {
-        id: 'blinkit-sipper',
+        id: 'kavita-blinkit',
         name: 'Blinkit',
         speedLabel: '10-Min Backup',
-        description: 'Check instant nearby stock for sipper mugs and insulated bottles if Zepto is out.',
+        description: 'Rapid lifestyle and accessory backup.',
         ctaLabel: 'Open on Blinkit',
-        url: 'https://blinkit.com/s/?q=insulated+sipper+tumbler',
-        drawReason: 'Policy Card Drawn: Blinkit! Rapid 10-minute backup for aesthetic hydration.'
+        url: 'https://blinkit.com/s/?q=insulated+sipper',
+        drawReason: 'Policy Card Drawn: Blinkit! Rapid backup delivery.'
       }
     ],
     jaNoteTemplate: (alias: string) =>
-      `Hey Kavita! Secret Santa got you an aesthetic sipper to keep every iced coffee and workday extra fresh. — ${alias}`,
+      `Hey Kavita! Secret Santa got you covered with your aesthetic sipper or cordless body massager. Enjoy! — ${alias}`,
     neinMessage:
-      "Don't leave Kavita dehydrated — flip your vote to ja! or check Zepto and Amazon for pastel sippers."
+      "Don't leave Kavita hanging — flip your vote to ja! or check Amazon and Zepto for her wishlist items."
   },
   {
     id: 'prasanna',
@@ -578,91 +690,267 @@ export const RECIPIENT_WISHLISTS: RecipientWishlist[] = [
     id: 'sangeetha',
     name: 'Sangeetha',
     shortName: 'Sangeetha',
-    wishlistTag: 'Wishlist #06 · Bath & Body Works Gift Set',
-    headline: 'Your Secret Santa Mission: Japanese Cherry Blossom Fragrance.',
+    wishlistTag: 'Wishlist #06 · Body Lotion & Body Wash (Wants Both!)',
+    headline: 'Your Secret Santa Mission: Body Lotion & Body Wash (Wants Both Items).',
     briefingNote:
-      'Drew Sangeetha for Secret Santa? She wants the Bath & Body Works Women Set of 3 Body Gift Set (Japanese Cherry Blossom featuring Daily Nourishing Body Lotion, Fine Fragrance Mist, and Body Wash). Check out the Myntra link below!',
-    itemTitle: 'Bath & Body Works Japanese Cherry Blossom Set of 3',
-    itemSubtitle: 'Body Lotion (236ml) · Fine Fragrance Mist (236ml) · Body Wash (295ml)',
-    imageSrc: '/assets/aistudio/image_de1d3f36.png',
-    imageAlt: 'Bath & Body Works Japanese Cherry Blossom set of 3 body gift set',
+      'Drew Sangeetha for Secret Santa? She wants BOTH items on her wishlist: the Bath & Body Works Japanese Cherry Blossom Daily Nourishing Body Lotion AND the matching Body Wash! Direct purchase links for both items are provided below.',
+    itemTitle: 'Bath & Body Works Body Lotion & Body Wash',
+    itemSubtitle: 'Wants Both Items · Japanese Cherry Blossom Edition',
+    imageSrc: '/assets/aistudio/028019063_aa7323d6.jpg',
+    imageAlt: 'Bath & Body Works Japanese Cherry Blossom Body Lotion and Body Wash bottles',
     imageBackdropClass: 'bg-[#FAF7F2]',
-    envelopeSubtitle: 'Includes Bath & Body Works set preview and direct Myntra buy link',
-    envelopeBadge: 'BBW Gift Set · Japanese Cherry Blossom',
+    envelopeSubtitle: 'Includes both items with interactive preview and separate direct buy links',
+    envelopeBadge: 'Wants Both Items · Switch Between Lotion & Wash',
+    subWishes: [
+      {
+        id: 'lotion',
+        title: 'Item 1: Body Lotion',
+        subtitle: 'Daily Nourishing Body Lotion (236ml) · 48-Hour Moisture with Shea Butter',
+        imageSrc: '/assets/aistudio/028019063_aa7323d6.jpg',
+        imageAlt: 'Bath & Body Works Japanese Cherry Blossom Body Lotion bottle',
+        hotspots: [
+          {
+            id: 1,
+            xPercent: 50,
+            yPercent: 50,
+            title: 'Daily Nourishing Body Lotion (236ml)',
+            detail: 'Infused with shea butter and coconut oil for long-lasting hydration.'
+          }
+        ],
+        url: 'https://share.google/vplmhztqZ22jmguHx',
+        storeName: 'Direct Link',
+        stores: [
+          {
+            id: 'lotion-store',
+            name: 'Body Lotion Purchase Link',
+            speedLabel: 'Direct Link',
+            description: 'Direct purchase link for Sangeetha’s Body Lotion.',
+            ctaLabel: 'Buy Body Lotion',
+            url: 'https://share.google/vplmhztqZ22jmguHx',
+            drawReason: 'Policy Card Drawn: Direct Link! Order Sangeetha’s body lotion.',
+            featured: true
+          },
+          {
+            id: 'lotion-nykaa',
+            name: 'Nykaa',
+            speedLabel: 'Beauty Store',
+            description: 'Check Nykaa for body lotions.',
+            ctaLabel: 'Search on Nykaa',
+            url: 'https://www.nykaa.com/search/result/?q=Bath+and+Body+Works+body+lotion',
+            drawReason: 'Policy Card Drawn: Nykaa! Beauty dispatch option.'
+          }
+        ]
+      },
+      {
+        id: 'wash',
+        title: 'Item 2: Body Wash',
+        subtitle: 'Cleansing Shower Gel (295ml) · Enriched with Aloe & Vitamin B5',
+        imageSrc: '/assets/aistudio/028019061_9e426ffa.jpg',
+        imageAlt: 'Bath & Body Works Japanese Cherry Blossom Body Wash bottle',
+        hotspots: [
+          {
+            id: 1,
+            xPercent: 50,
+            yPercent: 50,
+            title: 'Body Wash (295ml)',
+            detail: 'Refreshing shower gel enriched with pro-vitamin B5 and soothing aloe vera.'
+          }
+        ],
+        url: 'https://share.google/MIqIbCVocStAKATmL',
+        storeName: 'Direct Link',
+        stores: [
+          {
+            id: 'wash-store',
+            name: 'Body Wash Purchase Link',
+            speedLabel: 'Direct Link',
+            description: 'Direct purchase link for Sangeetha’s Body Wash.',
+            ctaLabel: 'Buy Body Wash',
+            url: 'https://share.google/MIqIbCVocStAKATmL',
+            drawReason: 'Policy Card Drawn: Direct Link! Order Sangeetha’s body wash.',
+            featured: true
+          },
+          {
+            id: 'wash-nykaa',
+            name: 'Nykaa',
+            speedLabel: 'Beauty Store',
+            description: 'Check Nykaa for body wash.',
+            ctaLabel: 'Search on Nykaa',
+            url: 'https://www.nykaa.com/search/result/?q=Bath+and+Body+Works+body+wash',
+            drawReason: 'Policy Card Drawn: Nykaa! Fast beauty delivery.'
+          }
+        ]
+      }
+    ],
     hotspots: [
       {
         id: 1,
-        xPercent: 22,
-        yPercent: 55,
-        title: 'Daily Nourishing Body Lotion (236ml)',
-        detail: 'Infused with shea butter and coconut oil for 48 hours of nourishing moisture.'
-      },
-      {
-        id: 2,
         xPercent: 50,
-        yPercent: 55,
-        title: 'Fine Fragrance Mist (236ml)',
-        detail: 'Lightweight fragrant mist for body and hair with classic cherry blossom notes.'
-      },
-      {
-        id: 3,
-        xPercent: 78,
-        yPercent: 55,
-        title: 'Body Wash (295ml)',
-        detail: 'Cleansing shower gel enriched with pro-vitamin B5 and soothing aloe vera.'
+        yPercent: 50,
+        title: 'Body Lotion & Wash',
+        detail: 'Sangeetha wants both items from Bath & Body Works!'
       }
     ],
     specs: [
-      { label: 'Brand', value: 'Bath & Body Works' },
-      { label: 'Fragrance', value: 'Japanese Cherry Blossom' },
-      { label: 'Set Includes', value: 'Lotion, Mist & Wash' },
-      { label: 'Preferred Store', value: 'Myntra' }
+      { label: 'Item 1', value: 'Body Lotion (236ml)' },
+      { label: 'Item 2', value: 'Body Wash (295ml)' },
+      { label: 'Preference', value: 'Wants Both!' },
+      { label: 'Brand', value: 'Bath & Body Works' }
     ],
-    primaryStoreLabel: 'Myntra',
-    primaryStoreUrl: 'https://www.myntra.com/body-mist-and-spray/bath-&-body-works/bath-&-body-works-women-set-of-3-body-gift-set/41950012/buy?utm_source=social_share&utm_medium=social_share_pdp&utm_campaign=PfSGRGv859V8OkVF&shared=true',
-    copyTerm: 'Bath and Body Works Japanese Cherry Blossom set of 3',
+    primaryStoreLabel: 'Direct Links',
+    primaryStoreUrl: 'https://share.google/vplmhztqZ22jmguHx',
+    copyTerm: 'Bath and Body Works Body Lotion and Body Wash',
     stores: [
       {
-        id: 'sangeetha-myntra',
-        name: 'Myntra',
-        speedLabel: 'Direct PDP',
-        description: 'Direct Myntra link for the Bath & Body Works Japanese Cherry Blossom Set of 3.',
-        ctaLabel: 'Buy on Myntra',
-        url: 'https://www.myntra.com/body-mist-and-spray/bath-&-body-works/bath-&-body-works-women-set-of-3-body-gift-set/41950012/buy?utm_source=social_share&utm_medium=social_share_pdp&utm_campaign=PfSGRGv859V8OkVF&shared=true',
-        drawReason: 'Policy Card Drawn: Myntra! Direct product link for Sangeetha’s gift set.',
+        id: 'sangeetha-lotion',
+        name: 'Body Lotion Link',
+        speedLabel: 'Direct Link',
+        description: 'Direct purchase link for Sangeetha’s body lotion.',
+        ctaLabel: 'Buy Body Lotion',
+        url: 'https://share.google/vplmhztqZ22jmguHx',
+        drawReason: 'Policy Card Drawn: Direct Link! Body lotion wishlist item.',
         featured: true
       },
       {
-        id: 'sangeetha-nykaa',
-        name: 'Nykaa',
-        speedLabel: 'Beauty Store',
-        description: 'Check Nykaa for Bath & Body Works gift sets and festive beauty dispatch.',
-        ctaLabel: 'Search on Nykaa',
-        url: 'https://www.nykaa.com/search/result/?q=Bath+and+Body+Works+Japanese+Cherry+Blossom',
-        drawReason: 'Policy Card Drawn: Nykaa! Great for festive fragrance gift boxes.'
-      },
-      {
-        id: 'sangeetha-amazon',
-        name: 'Amazon India',
-        speedLabel: 'Prime Delivery',
-        description: 'Quick Amazon search for Bath & Body Works Japanese Cherry Blossom sets.',
-        ctaLabel: 'Search on Amazon',
-        url: 'https://www.amazon.in/s?k=Bath+and+Body+Works+Japanese+Cherry+Blossom+set',
-        drawReason: 'Policy Card Drawn: Amazon India! Prime delivery option.'
-      },
-      {
-        id: 'sangeetha-zepto',
-        name: 'Zepto',
-        speedLabel: 'Quick Check',
-        description: 'Check instant local personal care delivery.',
-        ctaLabel: 'Search on Zepto',
-        url: 'https://www.zepto.com/search?query=Bath+and+Body+Works',
-        drawReason: 'Policy Card Drawn: Zepto! Check local beauty stock.'
+        id: 'sangeetha-wash',
+        name: 'Body Wash Link',
+        speedLabel: 'Direct Link',
+        description: 'Direct purchase link for Sangeetha’s body wash.',
+        ctaLabel: 'Buy Body Wash',
+        url: 'https://share.google/MIqIbCVocStAKATmL',
+        drawReason: 'Policy Card Drawn: Direct Link! Body wash wishlist item.'
       }
     ],
     jaNoteTemplate: (alias: string) =>
-      `Hey Sangeetha! Secret Santa got you the Bath & Body Works Japanese Cherry Blossom set. Enjoy the fragrance! — ${alias}`,
-    neinMessage: "You wouldn't veto a Bath & Body Works fragrance gift set! Switch to ja! or click Myntra."
+      `Hey Sangeetha! Secret Santa got you covered with BOTH your body lotion and body wash! — ${alias}`,
+    neinMessage: "You wouldn't veto Bath & Body Works lotion and wash! Switch to ja! or click the direct links."
+  },
+  {
+    id: 'mayank',
+    name: 'Mayank',
+    shortName: 'Mayank',
+    wishlistTag: 'Wishlist #07 · Apple Earphones or GTA 6',
+    headline: 'Your Secret Santa Mission: Apple USB-C EarPods or GTA 6.',
+    briefingNote:
+      'Drew Mayank for Secret Santa? He has two awesome options on his wishlist: Apple Earphone Type C (EarPods with USB-C connector) or GTA 6 (Grand Theft Auto VI). Click below to switch between his wishes!',
+    itemTitle: 'Apple Earphone Type C or GTA 6',
+    itemSubtitle: 'Choose between Apple USB-C EarPods & Grand Theft Auto VI',
+    imageSrc: '/src/assets/images/apple_earphone_type_c_1796633360405.jpg',
+    imageAlt: 'Apple EarPods with USB-C connector in white minimalist box',
+    imageBackdropClass: 'bg-[#F2ECE1]',
+    envelopeSubtitle: 'Includes 2 choice options with interactive preview and direct buy links',
+    envelopeBadge: '2 Wish Options · Switch Below',
+    subWishes: [
+      {
+        id: 'earphone',
+        title: 'Apple Earphone Type C',
+        subtitle: 'Official Apple EarPods with USB-C Plug · Pristine Audio',
+        imageSrc: '/src/assets/images/apple_earphone_type_c_1796633360405.jpg',
+        imageAlt: 'Apple EarPods with USB-C connector',
+        hotspots: [
+          {
+            id: 1,
+            xPercent: 50,
+            yPercent: 45,
+            title: 'USB-C Connector',
+            detail: 'Direct plug-and-play USB-C connector for modern iPhones, iPads, and Android devices.'
+          },
+          {
+            id: 2,
+            xPercent: 48,
+            yPercent: 68,
+            title: 'Ergonomic EarPods Design',
+            detail: 'Engineered for comfort based on geometry of the ear for superior acoustic clarity.'
+          }
+        ],
+        url: 'https://www.amazon.in/s?k=Apple+EarPods+with+USB-C',
+        storeName: 'Amazon India'
+      },
+      {
+        id: 'gta6',
+        title: 'Grand Theft Auto VI (GTA 6)',
+        subtitle: 'Next-Gen Open World Gaming · Vice City Experience',
+        imageSrc: '/src/assets/images/gta_6_game_1796633379495.jpg',
+        imageAlt: 'Grand Theft Auto VI game box art with tropical sunset aesthetic',
+        hotspots: [
+          {
+            id: 1,
+            xPercent: 50,
+            yPercent: 38,
+            title: 'GTA VI Box Art',
+            detail: 'Iconic neon pink and blue tropical Vice City skyline and characters.'
+          },
+          {
+            id: 2,
+            xPercent: 50,
+            yPercent: 82,
+            title: 'Next-Gen Gaming Edition',
+            detail: 'The most anticipated open-world blockbuster game of the decade.'
+          }
+        ],
+        url: 'https://www.amazon.in/s?k=Grand+Theft+Auto+VI+game',
+        storeName: 'Amazon India'
+      }
+    ],
+    hotspots: [
+      {
+        id: 1,
+        xPercent: 50,
+        yPercent: 45,
+        title: 'Apple USB-C EarPods',
+        detail: 'Official Apple wired earphones with built-in remote and microphone.'
+      }
+    ],
+    specs: [
+      { label: 'Option 1', value: 'Apple Earphone Type C' },
+      { label: 'Option 2', value: 'Grand Theft Auto VI' },
+      { label: 'Preferred Store', value: 'Amazon India' },
+      { label: 'Fastest Dispatch', value: 'Prime Delivery' }
+    ],
+    primaryStoreLabel: 'Amazon',
+    primaryStoreUrl: 'https://www.amazon.in/s?k=Apple+EarPods+with+USB-C',
+    copyTerm: 'Apple Earphone Type C GTA 6',
+    stores: [
+      {
+        id: 'mayank-amazon',
+        name: 'Amazon India',
+        speedLabel: 'Prime 1–2 Days',
+        description: 'Direct Amazon search and listing for Apple USB-C EarPods and GTA 6.',
+        ctaLabel: 'Buy on Amazon',
+        url: 'https://www.amazon.in/s?k=Apple+EarPods+with+USB-C',
+        drawReason: 'Policy Card Drawn: Amazon India! Direct search for Mayank’s wishlist items.',
+        featured: true
+      },
+      {
+        id: 'mayank-flipkart',
+        name: 'Flipkart',
+        speedLabel: 'Assured Delivery',
+        description: 'Compare gaming and audio gear pricing on Flipkart.',
+        ctaLabel: 'Search on Flipkart',
+        url: 'https://www.flipkart.com/search?q=Apple+USB-C+EarPods+GTA+6',
+        drawReason: 'Policy Card Drawn: Flipkart! Fast metro dispatch.'
+      },
+      {
+        id: 'mayank-zepto',
+        name: 'Zepto',
+        speedLabel: 'Quick Check',
+        description: 'Check local electronics and quick-commerce availability.',
+        ctaLabel: 'Search on Zepto',
+        url: 'https://www.zepto.com/search?query=Apple+EarPods',
+        drawReason: 'Policy Card Drawn: Zepto! Check instant local electronics.'
+      },
+      {
+        id: 'mayank-blinkit',
+        name: 'Blinkit',
+        speedLabel: '10-Min Backup',
+        description: 'Rapid electronics and accessory backup.',
+        ctaLabel: 'Open on Blinkit',
+        url: 'https://blinkit.com/s/?q=earphones',
+        drawReason: 'Policy Card Drawn: Blinkit! Rapid backup delivery.'
+      }
+    ],
+    jaNoteTemplate: (alias: string) =>
+      `Hey Mayank! Secret Santa got you covered with Apple Type-C Earphones / GTA 6. Enjoy! — ${alias}`,
+    neinMessage: "You wouldn't veto Apple earphones or GTA 6! Switch to ja! or click Amazon."
   },
   ...[
     {
@@ -715,105 +1003,11 @@ export const RECIPIENT_WISHLISTS: RecipientWishlist[] = [
       name: 'Lenun',
       roast: 'Handed Santa a blank cheque and said "give me anything" — brave move at FirstMeridian!'
     },
-  {
-    id: 'sangeetha',
-    name: 'Sangeetha',
-    shortName: 'Sangeetha',
-    wishlistTag: 'Wishlist #05 · Bath & Body Works Gift Set',
-    headline: 'Your Secret Santa Mission: Japanese Cherry Blossom Fragrance.',
-    briefingNote:
-      'Drew Sangeetha for Secret Santa? She wants the Bath & Body Works Women Set of 3 Body Gift Set (Japanese Cherry Blossom featuring Daily Nourishing Body Lotion, Fine Fragrance Mist, and Body Wash). Check out the Myntra link below!',
-    itemTitle: 'Bath & Body Works Japanese Cherry Blossom Set of 3',
-    itemSubtitle: 'Body Lotion (236ml) · Fine Fragrance Mist (236ml) · Body Wash (295ml)',
-    imageSrc: '/assets/aistudio/image_de1d3f36.png',
-    imageAlt: 'Bath & Body Works Japanese Cherry Blossom set of 3 body gift set',
-    imageBackdropClass: 'bg-[#FAF7F2]',
-    envelopeSubtitle: 'Includes Bath & Body Works set preview and direct Myntra buy link',
-    envelopeBadge: 'BBW Gift Set · Japanese Cherry Blossom',
-    hotspots: [
-      {
-        id: 1,
-        xPercent: 22,
-        yPercent: 55,
-        title: 'Daily Nourishing Body Lotion (236ml)',
-        detail: 'Infused with shea butter and coconut oil for 48 hours of nourishing moisture.'
-      },
-      {
-        id: 2,
-        xPercent: 50,
-        yPercent: 55,
-        title: 'Fine Fragrance Mist (236ml)',
-        detail: 'Lightweight fragrant mist for body and hair with classic cherry blossom notes.'
-      },
-      {
-        id: 3,
-        xPercent: 78,
-        yPercent: 55,
-        title: 'Body Wash (295ml)',
-        detail: 'Cleansing shower gel enriched with pro-vitamin B5 and soothing aloe vera.'
-      }
-    ],
-    specs: [
-      { label: 'Brand', value: 'Bath & Body Works' },
-      { label: 'Fragrance', value: 'Japanese Cherry Blossom' },
-      { label: 'Set Includes', value: 'Lotion, Mist & Wash' },
-      { label: 'Preferred Store', value: 'Myntra' }
-    ],
-    primaryStoreLabel: 'Myntra',
-    primaryStoreUrl: 'https://www.myntra.com/body-mist-and-spray/bath-&-body-works/bath-&-body-works-women-set-of-3-body-gift-set/41950012/buy?utm_source=social_share&utm_medium=social_share_pdp&utm_campaign=PfSGRGv859V8OkVF&shared=true',
-    copyTerm: 'Bath and Body Works Japanese Cherry Blossom set of 3',
-    stores: [
-      {
-        id: 'sangeetha-myntra',
-        name: 'Myntra',
-        speedLabel: 'Direct PDP',
-        description: 'Direct Myntra link for the Bath & Body Works Japanese Cherry Blossom Set of 3.',
-        ctaLabel: 'Buy on Myntra',
-        url: 'https://www.myntra.com/body-mist-and-spray/bath-&-body-works/bath-&-body-works-women-set-of-3-body-gift-set/41950012/buy?utm_source=social_share&utm_medium=social_share_pdp&utm_campaign=PfSGRGv859V8OkVF&shared=true',
-        drawReason: 'Policy Card Drawn: Myntra! Direct product link for Sangeetha’s gift set.',
-        featured: true
-      },
-      {
-        id: 'sangeetha-nykaa',
-        name: 'Nykaa',
-        speedLabel: 'Beauty Store',
-        description: 'Check Nykaa for Bath & Body Works gift sets and festive beauty dispatch.',
-        ctaLabel: 'Search on Nykaa',
-        url: 'https://www.nykaa.com/search/result/?q=Bath+and+Body+Works+Japanese+Cherry+Blossom',
-        drawReason: 'Policy Card Drawn: Nykaa! Great for festive fragrance gift boxes.'
-      },
-      {
-        id: 'sangeetha-amazon',
-        name: 'Amazon India',
-        speedLabel: 'Prime Delivery',
-        description: 'Quick Amazon search for Bath & Body Works Japanese Cherry Blossom sets.',
-        ctaLabel: 'Search on Amazon',
-        url: 'https://www.amazon.in/s?k=Bath+and+Body+Works+Japanese+Cherry+Blossom+set',
-        drawReason: 'Policy Card Drawn: Amazon India! Prime delivery option.'
-      },
-      {
-        id: 'sangeetha-zepto',
-        name: 'Zepto',
-        speedLabel: 'Quick Check',
-        description: 'Check instant local personal care delivery.',
-        ctaLabel: 'Search on Zepto',
-        url: 'https://www.zepto.com/search?query=Bath+and+Body+Works',
-        drawReason: 'Policy Card Drawn: Zepto! Check local beauty stock.'
-      }
-    ],
-    jaNoteTemplate: (alias: string) =>
-      `Hey Sangeetha! Secret Santa got you the Bath & Body Works Japanese Cherry Blossom set. Enjoy the fragrance! — ${alias}`,
-    neinMessage: "You wouldn't veto a Bath & Body Works fragrance gift set! Switch to ja! or click Myntra."
-  },
+
     {
       id: 'sandeep',
       name: 'Sandeep',
       roast: 'Zero hints, maximum suspense — playing Secret Santa on Extreme Difficulty.'
-    },
-    {
-      id: 'mayank',
-      name: 'Mayank',
-      roast: 'Didn’t decide anything yet, which legally entitles Santa to pick a hilarious gag gift.'
     },
     {
       id: 'jaya',

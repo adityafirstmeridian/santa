@@ -52,6 +52,7 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
   const displayHotspots = currentWish ? currentWish.hotspots : person.hotspots;
   const displayUrl = currentWish ? currentWish.url : person.primaryStoreUrl;
   const displayStoreName = currentWish ? currentWish.storeName : person.primaryStoreLabel;
+  const displayStores = currentWish && currentWish.stores ? currentWish.stores : person.stores;
 
   const activeHotspot = displayHotspots.find((h) => h.id === activeHotspotId) ?? displayHotspots[0];
   const funnyIdeas = person.funnyIdeas ?? [];
@@ -515,7 +516,7 @@ export const SecretEnvelopeStage: React.FC<SecretEnvelopeStageProps> = ({
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
 
-                {person.stores.map((store) => (
+                {displayStores.map((store) => (
                   <a
                     key={store.id}
                     href={store.url}
