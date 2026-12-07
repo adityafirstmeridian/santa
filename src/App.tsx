@@ -17,6 +17,8 @@ import { SecretEnvelopeStage } from './components/SecretEnvelopeStage';
 import { StoreRedirectHub } from './components/StoreRedirectHub';
 import { JaNeinParliament } from './components/JaNeinParliament';
 import { ProductTeamShowcase } from './components/ProductTeamShowcase';
+import { AnnouncementTicker } from './components/AnnouncementTicker';
+import { FestiveDressCodeCard } from './components/FestiveDressCodeCard';
 import {
   playCardFlip,
   playEnvelopeSnap,
@@ -151,6 +153,7 @@ export default function App() {
 
   return (
     <div id="top" className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#18181B] overflow-x-hidden pb-20 md:pb-0">
+      <AnnouncementTicker />
       <Navbar
         person={activePerson}
         isRevealed={isRevealed}
@@ -351,6 +354,9 @@ export default function App() {
             />
           </>
         )}
+
+        {/* Festive Dress Code Section */}
+        <FestiveDressCodeCard />
 
         {/* Eye-catching FirstMeridian Product Team Holiday Showcase */}
         <ProductTeamShowcase muted={muted} />
