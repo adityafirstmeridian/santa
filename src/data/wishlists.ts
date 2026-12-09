@@ -74,94 +74,151 @@ export const RECIPIENT_WISHLISTS: RecipientWishlist[] = [
     id: 'aditya',
     name: 'Aditya',
     shortName: 'Aditya',
-    wishlistTag: 'Wishlist #01 · Party Board Game',
-    headline: 'Your Secret Santa Mission: Upgrade Game Night.',
-    briefingNote:
-      "Hey Santa — it's Aditya. If you drew my name and want a guaranteed hit for the whole crew, check out the exact board game on my wishlist below, complete with direct links to Zepto, Flipkart, FirstCry, and Amazon.",
-    itemTitle: 'Secret Hitler Strategy Party Board Game',
-    itemSubtitle: '4–10 Players · Bluffing & Hidden Roles Edition',
-    imageSrc: '/assets/aistudio/Secret_Hitler_Game_Night_Sketch_1ca5f924.png',
-    imageAlt:
-      'Hand-drawn sketch of the Secret Hitler board game box, President and Chancellor placards, Policy, Ja, and Nein cards, and role envelopes on a wooden table',
+    wishlistTag: 'Wishlist #01 · Electric Cycle or Party Game',
+    headline: 'Your Secret Santa Mission: Electric Cycle or Game Night.',
+    briefingNote: `Dear Santa 🎅,
+
+All I want for Christmas is an electric cycle! 🚲
+
+Bike taxis cost me ₹200 daily, and by month-end, my wallet makes me walk! 😂
+
+Please save my legs and my salary! 🎁🙏`,
+    itemTitle: 'Electric Cycle or Secret Hitler Board Game',
+    itemSubtitle: 'Choose between Electric Commuter Cycle & Bluffing Board Game',
+    imageSrc: '/assets/aistudio/cycle_3aba83b1.jpg',
+    imageAlt: 'Electric commuter cycle in metallic blue finish with integrated battery pack',
     imageBackdropClass: 'bg-[#F2ECE1]',
-    envelopeSubtitle: 'Includes sketch preview and instant Zepto, Flipkart, FirstCry & Amazon links',
-    envelopeBadge: '4–10 Players · Party Board Game',
+    envelopeSubtitle: 'Includes 2 choice options with interactive preview and direct buy links',
+    envelopeBadge: '2 Wish Options · Switch Below',
+    subWishes: [
+      {
+        id: 'cycle',
+        title: 'Option 1: Electric Cycle',
+        subtitle: 'Electric Commuter Cycle · Save on Bike Taxis & Leg Power',
+        imageSrc: '/assets/aistudio/cycle_3aba83b1.jpg',
+        imageAlt: 'Electric commuter cycle in metallic blue finish',
+        hotspots: [
+          {
+            id: 1,
+            xPercent: 50,
+            yPercent: 42,
+            title: 'Integrated Battery Pack',
+            detail: 'Sleek downtube battery frame for effortless daily commutes and long rides.'
+          },
+          {
+            id: 2,
+            xPercent: 70,
+            yPercent: 65,
+            title: 'Disk Brakes & Geared Drivetrain',
+            detail: 'Reliable stopping power and multi-speed gearing for city traffic.'
+          }
+        ],
+        url: 'https://www.amazon.in/s?k=electric+cycle+for+adults',
+        storeName: 'Amazon India',
+        stores: [
+          {
+            id: 'cycle-amazon',
+            name: 'Amazon India',
+            speedLabel: 'Prime 1–2 Days',
+            description: 'Direct Amazon search for electric cycles and commuter ebikes.',
+            ctaLabel: 'Buy Electric Cycle',
+            url: 'https://www.amazon.in/s?k=electric+cycle+for+adults',
+            drawReason: 'Policy Card Drawn: Amazon India! Direct search for electric cycle.',
+            featured: true
+          },
+          {
+            id: 'cycle-flipkart',
+            name: 'Flipkart',
+            speedLabel: 'Assured Delivery',
+            description: 'Compare electric cycle models on Flipkart.',
+            ctaLabel: 'Search on Flipkart',
+            url: 'https://www.flipkart.com/search?q=electric+cycle+for+adults',
+            drawReason: 'Policy Card Drawn: Flipkart! Fast dispatch.'
+          }
+        ]
+      },
+      {
+        id: 'game',
+        title: 'Option 2: Secret Hitler Board Game',
+        subtitle: '4–10 Players · Bluffing & Hidden Roles Edition',
+        imageSrc: '/assets/aistudio/Secret_Hitler_Game_Night_Sketch_1ca5f924.png',
+        imageAlt: 'Hand-drawn sketch of the Secret Hitler board game box',
+        hotspots: [
+          {
+            id: 1,
+            xPercent: 28,
+            yPercent: 32,
+            title: 'Secret Hitler Base Box',
+            detail: 'The iconic red party game box for 4 to 10 players.'
+          }
+        ],
+        url: 'https://www.zepto.com/pn/awestuffs-secret-hitler-strategy-party-board-game-fast-paced-family-game-4-to-10-players/pvid/7080aca8-863e-4fde-8abc-fd91cc3c4682?srsltid=AYCX9vKQL0wO2qulQShSP2U57B7KnIYe6NBYKl1kJ2Zlryh9HLT2757feqc',
+        storeName: 'Zepto',
+        stores: [
+          {
+            id: 'zepto',
+            name: 'Zepto',
+            speedLabel: '10-Min Express',
+            description: 'Direct product link for Awestuffs Secret Hitler (4–10 players).',
+            ctaLabel: 'Open on Zepto',
+            url: 'https://www.zepto.com/pn/awestuffs-secret-hitler-strategy-party-board-game-fast-paced-family-game-4-to-10-players/pvid/7080aca8-863e-4fde-8abc-fd91cc3c4682?srsltid=AYCX9vKQL0wO2qulQShSP2U57B7KnIYe6NBYKl1kJ2Zlryh9HLT2757feqc',
+            drawReason: 'Policy Card Drawn: Zepto! 10-minute stealth delivery.',
+            featured: true
+          },
+          {
+            id: 'flipkart',
+            name: 'Flipkart',
+            speedLabel: 'Direct Listing',
+            description: 'Direct link to Secret Hitler Card Game on Flipkart.',
+            ctaLabel: 'Open on Flipkart',
+            url: 'https://www.flipkart.com/nvf-toys-secret-hitler-card-game-board-accessories/p/itme107dd3110554?pid=BDGH8KEWXHEZR2P8&lid=LSTBDGH8KEWXHEZR2P8OH98UZ&marketplace=FLIPKART',
+            drawReason: 'Policy Card Drawn: Flipkart! Fast dispatch.'
+          }
+        ]
+      }
+    ],
     hotspots: [
       {
         id: 1,
-        xPercent: 28,
-        yPercent: 32,
-        title: 'Secret Hitler Base Box',
-        detail: 'The iconic red party game box for 4 to 10 players — fast bluffing, hidden roles, and pure table drama.'
-      },
-      {
-        id: 2,
-        xPercent: 48,
-        yPercent: 59,
-        title: 'President & Chancellor Placards',
-        detail: 'Tabletop wooden-style nameplates passed around every round to form a temporary government.'
-      },
-      {
-        id: 3,
-        xPercent: 35,
-        yPercent: 80,
-        title: 'Ja! / Nein & Policy Deck',
-        detail: 'Secret ballot voting cards and kraft role envelopes included inside the standard edition.'
+        xPercent: 50,
+        yPercent: 42,
+        title: 'Electric Cycle',
+        detail: 'Sleek commute electric bicycle to save on bike taxi fares.'
       }
     ],
     specs: [
-      { label: 'Ideal Group Size', value: '4–10 Players' },
-      { label: 'Round Duration', value: '45 Minutes' },
-      { label: 'Preferred Edition', value: 'Board & Cards' },
-      { label: 'Fastest Dispatch', value: '10 Mins (Zepto)' }
+      { label: 'Option 1', value: 'Electric Cycle' },
+      { label: 'Option 2', value: 'Secret Hitler Game' },
+      { label: 'Commute Saver', value: '₹200 Daily' },
+      { label: 'Fastest Dispatch', value: 'Prime / Zepto' }
     ],
-    primaryStoreLabel: 'Zepto',
-    primaryStoreUrl:
-      'https://www.zepto.com/pn/awestuffs-secret-hitler-strategy-party-board-game-fast-paced-family-game-4-to-10-players/pvid/7080aca8-863e-4fde-8abc-fd91cc3c4682?srsltid=AYCX9vKQL0wO2qulQShSP2U57B7KnIYe6NBYKl1kJ2Zlryh9HLT2757feqc',
-    copyTerm: 'Secret Hitler board game',
+    primaryStoreLabel: 'Amazon',
+    primaryStoreUrl: 'https://www.amazon.in/s?k=electric+cycle+for+adults',
+    copyTerm: 'electric cycle Secret Hitler board game',
     stores: [
       {
-        id: 'zepto',
-        name: 'Zepto',
-        speedLabel: '10-Min Express',
-        description: 'Direct product link for Awestuffs Secret Hitler (4–10 players). Fastest doorstep delivery.',
-        ctaLabel: 'Open on Zepto',
-        url: 'https://www.zepto.com/pn/awestuffs-secret-hitler-strategy-party-board-game-fast-paced-family-game-4-to-10-players/pvid/7080aca8-863e-4fde-8abc-fd91cc3c4682?srsltid=AYCX9vKQL0wO2qulQShSP2U57B7KnIYe6NBYKl1kJ2Zlryh9HLT2757feqc',
-        drawReason: 'Policy Card Drawn: Zepto! Direct product link with 10-minute stealth delivery.',
+        id: 'aditya-cycle',
+        name: 'Amazon India',
+        speedLabel: 'Prime Delivery',
+        description: 'Direct search for electric commuter cycles.',
+        ctaLabel: 'Buy Electric Cycle',
+        url: 'https://www.amazon.in/s?k=electric+cycle+for+adults',
+        drawReason: 'Policy Card Drawn: Amazon India! Electric cycle search.',
         featured: true
       },
       {
-        id: 'flipkart',
-        name: 'Flipkart',
-        speedLabel: 'Direct Listing',
-        description: 'Direct link to NVF Toys Secret Hitler Card Game & Board Accessories with Flipkart Assured shipping.',
-        ctaLabel: 'Open on Flipkart',
-        url: 'https://www.flipkart.com/nvf-toys-secret-hitler-card-game-board-accessories/p/itme107dd3110554?pid=BDGH8KEWXHEZR2P8&lid=LSTBDGH8KEWXHEZR2P8OH98UZ&marketplace=FLIPKART&cmpid=content_board-game_8965229628_gmc',
-        drawReason: 'Policy Card Drawn: Flipkart! Direct product listing ready for fast dispatch.'
-      },
-      {
-        id: 'firstcry',
-        name: 'FirstCry',
-        speedLabel: 'Direct Listing',
-        description: 'Direct product page for Kids Mandi Secret Hitler Strategy Party Board Game (Multicolor).',
-        ctaLabel: 'Open on FirstCry',
-        url: 'https://www.firstcry.com/kids-mandi/kids-mandi-secret-hitler-strategy-party-board-game-multicolor/21303753/product-detail?ref=GoogleShopping_5_103&srsltid=AYCX9vJ24h0a0Vx9dz02ovOnBXlqouaFWBPB99FOLj3NaB5m_2qhgAmgq8Q',
-        drawReason: 'Policy Card Drawn: FirstCry! Direct multicolor strategy edition listing.'
-      },
-      {
-        id: 'amazon',
-        name: 'Amazon India',
-        speedLabel: 'Prime Backup',
-        description: 'Search results fallback if any direct listing goes out of stock in your delivery pincode.',
-        ctaLabel: 'Open on Amazon',
-        url: 'https://www.amazon.in/s?k=Secret+Hitler+board+game',
-        drawReason: 'Policy Card Drawn: Amazon! Easy Prime delivery and built-in gift wrapping.'
+        id: 'aditya-zepto',
+        name: 'Zepto',
+        speedLabel: '10-Min Express',
+        description: 'Zepto 10-minute delivery for board game option.',
+        ctaLabel: 'Open on Zepto',
+        url: 'https://www.zepto.com/pn/awestuffs-secret-hitler-strategy-party-board-game-fast-paced-family-game-4-to-10-players/pvid/7080aca8-863e-4fde-8abc-fd91cc3c4682?srsltid=AYCX9vKQL0wO2qulQShSP2U57B7KnIYe6NBYKl1kJ2Zlryh9HLT2757feqc',
+        drawReason: 'Policy Card Drawn: Zepto! Fast game delivery.'
       }
     ],
     jaNoteTemplate: (alias: string) =>
-      `Hey Aditya! Motion passed with a unanimous JA! Hope you're ready for Secret Hitler game night. — ${alias}`,
-    neinMessage:
-      "A veto won't stop game night. Flip that ballot to ja! or jump straight to Zepto for 10-minute delivery."
+      `Hey Aditya! Secret Santa got you covered with the electric cycle or game night. Enjoy! — ${alias}`,
+    neinMessage: "You wouldn't veto an electric cycle or game night! Switch to ja! or click Amazon."
   },
   {
     id: 'yashaswini',
