@@ -1009,12 +1009,210 @@ Please save my legs and my salary! 🎁🙏`,
       `Hey Mayank! Secret Santa got you covered with Apple Type-C Earphones / GTA 6. Enjoy! — ${alias}`,
     neinMessage: "You wouldn't veto Apple earphones or GTA 6! Switch to ja! or click Amazon."
   },
+  {
+    id: 'anoushka',
+    name: 'Anoushka',
+    shortName: 'Anoushka',
+    wishlistTag: 'Wishlist #08 · Perfumes, Bath Goodies & Amazon Gift Card',
+    headline: 'Your Secret Santa Mission: Thoughtful Surprises & Goodies.',
+    briefingNote: `Dear Secret Santa,
+
+I'm someone who loves a thoughtful surprise! ❤️ If you're looking for a little inspiration, perfumes, bath goodies, or an Amazon gift card would be absolutely lovely!
+
+But honestly, it's not about the gift, it's about the thought behind it. Surprise me with something special and make my Christmas a little brighter!
+
+Happy gifting & Merry Christmas! 🎄🎁`,
+    itemTitle: 'Perfumes, Bath Goodies & Amazon Gift Card',
+    itemSubtitle: 'Choose between Fragrances, Luxury Bath Sets, Gift Cards & Hampers',
+    imageSrc: '/assets/aistudio/image_5e0f6312.png',
+    imageAlt: 'Luxury perfume gift box with pink ribbon and roses',
+    imageBackdropClass: 'bg-[#FAF7F2]',
+    envelopeSubtitle: 'Includes 4 choice options with interactive preview and direct buy links',
+    envelopeBadge: '4 Wish Options · Switch Below',
+    subWishes: [
+      {
+        id: 'perfume',
+        title: 'Option 1: Luxury Perfume',
+        subtitle: 'Elegant Fragrance Bottle · Warm Floral & Golden Notes',
+        imageSrc: '/assets/aistudio/image_5e0f6312.png',
+        imageAlt: 'Luxury perfume bottle with gift box and ribbon',
+        hotspots: [
+          {
+            id: 1,
+            xPercent: 60,
+            yPercent: 45,
+            title: 'Gold-Cap Perfume Bottle',
+            detail: 'Exquisite bottled fragrance with warm and inviting scent notes.'
+          }
+        ],
+        url: 'https://www.amazon.in/s?k=luxury+perfume+for+women',
+        storeName: 'Amazon India',
+        stores: [
+          {
+            id: 'perfume-amazon',
+            name: 'Amazon India',
+            speedLabel: 'Prime Delivery',
+            description: 'Direct Amazon search for luxury perfumes for women.',
+            ctaLabel: 'Search on Amazon',
+            url: 'https://www.amazon.in/s?k=luxury+perfume+for+women',
+            drawReason: 'Policy Card Drawn: Amazon India! Luxury perfume search.',
+            featured: true
+          },
+          {
+            id: 'perfume-nykaa',
+            name: 'Nykaa',
+            speedLabel: 'Beauty Store',
+            description: 'Check Nykaa for premium fragrances.',
+            ctaLabel: 'Search on Nykaa',
+            url: 'https://www.nykaa.com/search/result/?q=luxury+perfume+women',
+            drawReason: 'Policy Card Drawn: Nykaa! Great fragrance gifting.'
+          }
+        ]
+      },
+      {
+        id: 'bath',
+        title: 'Option 2: Bath Goodies Set',
+        subtitle: 'Gulistan Luxury Gift Box · Shower Gel, Lotion & Bath Salts',
+        imageSrc: '/assets/aistudio/image_728af3a3.png',
+        imageAlt: 'Kimirica Gulistan luxury bath and body care set in decorative gift box',
+        hotspots: [
+          {
+            id: 1,
+            xPercent: 50,
+            yPercent: 50,
+            title: '5-in-1 Luxury Bath Set',
+            detail: 'Includes shower gel, hand & body lotion, bath salt, bathing bar, and hand cream.'
+          }
+        ],
+        url: 'https://www.amazon.in/s?k=luxury+bath+and+body+care+gift+set',
+        storeName: 'Amazon India',
+        stores: [
+          {
+            id: 'bath-amazon',
+            name: 'Amazon India',
+            speedLabel: 'Prime Delivery',
+            description: 'Direct Amazon search for luxury bath and body gift sets.',
+            ctaLabel: 'Search on Amazon',
+            url: 'https://www.amazon.in/s?k=luxury+bath+and+body+care+gift+set',
+            drawReason: 'Policy Card Drawn: Amazon India! Luxury bath set search.',
+            featured: true
+          },
+          {
+            id: 'bath-nykaa',
+            name: 'Nykaa',
+            speedLabel: 'Beauty Store',
+            description: 'Check Nykaa for Kimirica and bath gift hampers.',
+            ctaLabel: 'Search on Nykaa',
+            url: 'https://www.nykaa.com/search/result/?q=bath+gift+set',
+            drawReason: 'Policy Card Drawn: Nykaa! Premium bath goodies.'
+          }
+        ]
+      },
+      {
+        id: 'giftcard',
+        title: 'Option 3: Amazon Gift Card',
+        subtitle: 'Flexible Digital or Physical Gift Card · Endless Choices',
+        imageSrc: '/assets/aistudio/image_8920f75f.png',
+        imageAlt: 'Amazon gift card decorated with festive pine and warm lights',
+        hotspots: [
+          {
+            id: 1,
+            xPercent: 50,
+            yPercent: 50,
+            title: 'Amazon Gift Card',
+            detail: 'Instant delivery or festive physical card for any amount.'
+          }
+        ],
+        url: 'https://www.amazon.in/b?node=3704982031',
+        storeName: 'Amazon India',
+        stores: [
+          {
+            id: 'gc-amazon',
+            name: 'Amazon India',
+            speedLabel: 'Instant Delivery',
+            description: 'Direct link to Amazon Gift Cards store.',
+            ctaLabel: 'Get Gift Card',
+            url: 'https://www.amazon.in/b?node=3704982031',
+            drawReason: 'Policy Card Drawn: Amazon Gift Cards! Fast delivery.',
+            featured: true
+          }
+        ]
+      },
+      {
+        id: 'hamper',
+        title: 'Option 4: Luxury Spa Hamper',
+        subtitle: 'Festive Box with Bath Bombs, Body Butters & Fragrance',
+        imageSrc: '/assets/aistudio/image_632a770f.png',
+        imageAlt: 'Green festive luxury spa hamper with bath bombs and body lotions',
+        hotspots: [
+          {
+            id: 1,
+            xPercent: 50,
+            yPercent: 50,
+            title: 'Complete Spa Hamper',
+            detail: 'Curated box filled with glowing body oils, bath bombs, and mists.'
+          }
+        ],
+        url: 'https://www.amazon.in/s?k=luxury+spa+gift+hamper+for+women',
+        storeName: 'Amazon India',
+        stores: [
+          {
+            id: 'hamper-amazon',
+            name: 'Amazon India',
+            speedLabel: 'Prime Delivery',
+            description: 'Direct Amazon search for luxury spa gift hampers.',
+            ctaLabel: 'Search on Amazon',
+            url: 'https://www.amazon.in/s?k=luxury+spa+gift+hamper+for+women',
+            drawReason: 'Policy Card Drawn: Amazon India! Spa hamper search.',
+            featured: true
+          }
+        ]
+      }
+    ],
+    hotspots: [
+      {
+        id: 1,
+        xPercent: 60,
+        yPercent: 45,
+        title: 'Thoughtful Surprises',
+        detail: 'Perfumes, bath goodies, or Amazon gift card.'
+      }
+    ],
+    specs: [
+      { label: 'Option 1', value: 'Luxury Perfume' },
+      { label: 'Option 2', value: 'Bath Goodies Set' },
+      { label: 'Option 3', value: 'Amazon Gift Card' },
+      { label: 'Option 4', value: 'Luxury Spa Hamper' }
+    ],
+    primaryStoreLabel: 'Amazon',
+    primaryStoreUrl: 'https://www.amazon.in/s?k=luxury+perfume+for+women',
+    copyTerm: 'Anoushka perfume bath goodies Amazon gift card',
+    stores: [
+      {
+        id: 'anoushka-amazon',
+        name: 'Amazon India',
+        speedLabel: 'Prime Delivery',
+        description: 'Direct Amazon search for Anoushka’s wishlist options.',
+        ctaLabel: 'Search on Amazon',
+        url: 'https://www.amazon.in/s?k=luxury+perfume+for+women',
+        drawReason: 'Policy Card Drawn: Amazon India! Search for Anoushka’s gifts.',
+        featured: true
+      },
+      {
+        id: 'anoushka-nykaa',
+        name: 'Nykaa',
+        speedLabel: 'Beauty Store',
+        description: 'Check Nykaa for perfumes and bath sets.',
+        ctaLabel: 'Search on Nykaa',
+        url: 'https://www.nykaa.com',
+        drawReason: 'Policy Card Drawn: Nykaa! Beauty gift options.'
+      }
+    ],
+    jaNoteTemplate: (alias: string) =>
+      `Hey Anoushka! Secret Santa got you a wonderful thoughtful surprise just like you asked. Merry Christmas! — ${alias}`,
+    neinMessage: "You wouldn't veto a thoughtful surprise or gift card! Switch to ja! or check Amazon."
+  },
   ...[
-    {
-      id: 'anoushka',
-      name: 'Anoushka',
-      roast: 'Opened 42 shopping tabs, saved 0 items, and told Santa "surprise me."'
-    },
     {
       id: 'ruth',
       name: 'Ruth',
