@@ -1212,6 +1212,87 @@ Happy gifting & Merry Christmas! 🎄🎁`,
       `Hey Anoushka! Secret Santa got you a wonderful thoughtful surprise just like you asked. Merry Christmas! — ${alias}`,
     neinMessage: "You wouldn't veto a thoughtful surprise or gift card! Switch to ja! or check Amazon."
   },
+  {
+    id: 'shodhan',
+    name: 'Shodhan',
+    shortName: 'Shodhan',
+    wishlistTag: 'Wishlist #09 · Perfume & Wallet Gift Set',
+    headline: 'Your Secret Santa Mission: Signature Oud & Classic Leather.',
+    briefingNote:
+      'Drew Shodhan for Secret Santa? He picked the Ajmal Intense & Iconic Perfume Gift Set for Men featuring Oud of Dubai Eau de Parfum (100 ml) paired with a classic brown leather wallet. Check out the direct Amazon link below!',
+    itemTitle: 'Ajmal Intense Iconic Perfume Gift Set for Men | Oud of Dubai Eau de Parfum 100 ml with Wallet | Long Lasting Premium Fragrance',
+    itemSubtitle: 'Oud of Dubai EDP (100 ml) · Classic Brown Leather Wallet · Intense & Iconic Gift Box',
+    imageSrc: '/assets/aistudio/71IN6NoZURL._SX522_PIbundle-2_TopRight_0_0_AA522SH20__18dcb356.jpg',
+    imageAlt: 'Ajmal Intense Iconic Perfume Gift Set for Men with Oud of Dubai 100 ml Eau de Parfum bottle and brown leather wallet',
+    imageBackdropClass: 'bg-white',
+    envelopeSubtitle: 'Includes gift box preview, hotspots, and direct Amazon purchase link',
+    envelopeBadge: '100ml EDP + Wallet · Ajmal Gift Set',
+    hotspots: [
+      {
+        id: 1,
+        xPercent: 39,
+        yPercent: 61,
+        title: 'Oud of Dubai Eau de Parfum (100 ml)',
+        detail: 'Long-lasting premium fragrance with rich, warm Oud of Dubai notes in a dark glass flacon.'
+      },
+      {
+        id: 2,
+        xPercent: 72,
+        yPercent: 61,
+        title: 'Ajmal Classic Leather Wallet',
+        detail: 'Sleek stitched brown leather bifold wallet included inside the Intense & Iconic gift box.'
+      },
+      {
+        id: 3,
+        xPercent: 22,
+        yPercent: 30,
+        title: 'Intense & Iconic Presentation Box',
+        detail: 'Ready-to-gift 2-pack collector box — no extra gift wrapping stress required.'
+      }
+    ],
+    specs: [
+      { label: 'Brand', value: 'Ajmal Perfumes' },
+      { label: 'Fragrance', value: 'Oud of Dubai (100 ml)' },
+      { label: 'Bonus Gift', value: 'Leather Wallet' },
+      { label: 'Preferred Store', value: 'Amazon India' }
+    ],
+    primaryStoreLabel: 'Amazon',
+    primaryStoreUrl: 'https://share.google/4IKqMWg8T8iYLPl3x',
+    copyTerm: 'Ajmal Intense Iconic Perfume Gift Set for Men Oud of Dubai 100 ml with Wallet',
+    stores: [
+      {
+        id: 'shodhan-amazon',
+        name: 'Amazon India',
+        speedLabel: 'Direct Link',
+        description: 'Direct link for the Ajmal Intense Iconic Perfume Gift Set (Oud of Dubai 100 ml + Wallet).',
+        ctaLabel: 'Buy on Amazon',
+        url: 'https://share.google/4IKqMWg8T8iYLPl3x',
+        drawReason: 'Policy Card Drawn: Amazon India! Direct product link for Shodhan’s Ajmal gift set.',
+        featured: true
+      },
+      {
+        id: 'shodhan-amazon-search',
+        name: 'Amazon Backup Search',
+        speedLabel: 'Prime Search',
+        description: 'Search Ajmal Intense Iconic Perfume Gift Set on Amazon India if pincode stock varies.',
+        ctaLabel: 'Search on Amazon',
+        url: 'https://www.amazon.in/s?k=Ajmal+Intense+Iconic+Perfume+Gift+Set+Oud+of+Dubai+Wallet',
+        drawReason: 'Policy Card Drawn: Amazon Backup Search! Quick stock check.'
+      },
+      {
+        id: 'shodhan-flipkart',
+        name: 'Flipkart',
+        speedLabel: 'Compare Price',
+        description: 'Check Ajmal Oud of Dubai perfume gift sets on Flipkart.',
+        ctaLabel: 'Search on Flipkart',
+        url: 'https://www.flipkart.com/search?q=Ajmal+Oud+of+Dubai+perfume+gift+set+wallet',
+        drawReason: 'Policy Card Drawn: Flipkart! Fast metro dispatch option.'
+      }
+    ],
+    jaNoteTemplate: (alias: string) =>
+      `Hey Shodhan! Secret Santa picked up the Ajmal Intense & Iconic Oud of Dubai perfume & wallet gift set for you. Enjoy! — ${alias}`,
+    neinMessage: "You wouldn't veto Oud of Dubai and a fresh leather wallet! Switch to ja! or click Amazon."
+  },
   ...[
     {
       id: 'ruth',
@@ -1247,11 +1328,6 @@ Happy gifting & Merry Christmas! 🎄🎁`,
       id: 'archit',
       name: 'Archit',
       roast: 'Refused to commit to one wish — now officially at the mercy of Santa’s sense of humor.'
-    },
-    {
-      id: 'shodhan',
-      name: 'Shodhan',
-      roast: 'Ghosted the wishlist deadline faster than a Friday 6 PM calendar invite.'
     },
     {
       id: 'lenun',
